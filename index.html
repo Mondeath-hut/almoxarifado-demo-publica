@@ -1,634 +1,74 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
-<title>Almoxarifado — fluxo demonstrativo de pátio</title>
-<style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--panel2:#17253a;--line:#293b54;--text:#edf3fb;--muted:#a6b5c9;--accent:#68c5ff;--green:#70dfb0;--amber:#ffd17a;--red:#ff9292;--shadow:0 16px 40px #0003;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#18334c 0,transparent 38%),var(--bg);color:var(--text)}button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1440px;margin:auto;padding:26px clamp(16px,3vw,42px) 54px}header{display:flex;align-items:flex-start;justify-content:space-between;gap:22px;margin-bottom:20px}.eyebrow{font-size:.76rem;letter-spacing:.14em;font-weight:750;color:var(--accent)}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(1.8rem,3vw,2.5rem);letter-spacing:-.04em;margin:.25rem 0 .35rem}h2{font-size:1.25rem;margin:0 0 12px}h3{font-size:1rem;margin:0 0 9px}.sub{color:var(--muted);margin:0}.demo-banner{padding:16px 18px;border:1px solid #58718c;border-left:4px solid var(--amber);border-radius:14px;background:#171e29;color:#f7e6c1;margin-bottom:22px;max-width:1000px}.demo-banner strong{color:#fff}.top-meta{display:flex;flex-wrap:wrap;gap:9px;justify-content:flex-end}.badge{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:999px;background:#1a2a3f;border:1px solid var(--line);color:#d7e6f5;font-size:.8rem}.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.nav button,.btn{border:1px solid var(--line);color:var(--text);background:#18263a;border-radius:10px;padding:10px 15px;min-height:44px;font-weight:650}.nav button[aria-pressed=true]{color:#07131d;background:var(--accent);border-color:var(--accent)}.btn.primary{background:var(--accent);border-color:var(--accent);color:#07131d}.btn.subtle{background:transparent}.btn:disabled{opacity:.45;cursor:not-allowed}.btn:hover:not(:disabled),.nav button:hover{filter:brightness(1.12)}:focus-visible{outline:3px solid #a2ddff;outline-offset:3px}.view{display:none}.view.active{display:block}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}.card,.panel{border:1px solid var(--line);background:linear-gradient(145deg,#142136,#101a29);border-radius:16px;box-shadow:var(--shadow)}.card{padding:18px;grid-column:span 3}.panel{padding:22px;grid-column:span 12}.panel.half{grid-column:span 6}.metric{font-size:1.8rem;font-weight:760;letter-spacing:-.04em}.muted{color:var(--muted)}.small{font-size:.85rem}.row{display:flex;align-items:center;justify-content:space-between;gap:16px}.stack{display:grid;gap:16px}.form-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:13px;align-items:end}.field{grid-column:span 4;display:grid;gap:6px}.field.wide{grid-column:span 8}.field.full{grid-column:1/-1}.field label{font-weight:650;font-size:.9rem}.field input,.field select{width:100%;border:1px solid #40536b;background:#0c1625;color:var(--text);border-radius:9px;min-height:46px;padding:10px 12px}.field input::placeholder{color:#8494a8}.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.check-row{grid-column:1/-1;display:flex;align-items:flex-start;gap:11px;padding:12px;border:1px solid #40536b;border-radius:10px;background:#0c1625}.check-row input{width:20px;height:20px;min-height:20px;flex:0 0 20px;margin:3px 0 0;accent-color:#68c5ff}.check-row label{font-size:.9rem;font-weight:600}.status{padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:#111c2c;min-height:48px}.status.ok{border-color:#276c55;background:#10271f;color:#c5f4df}.status.warn{border-color:#7a6030;background:#2b2417;color:#ffe8ba}.status.error{border-color:#783c48;background:#2b171d;color:#ffd0d0}.table-wrap{width:100%;overflow:auto;border:1px solid var(--line);border-radius:12px}.table-wrap:focus-visible{outline:3px solid #a2ddff;outline-offset:2px}table{width:100%;border-collapse:collapse;min-width:640px;text-align:left}th,td{padding:12px 14px;border-bottom:1px solid #28384f;vertical-align:top}th{font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;color:#aabbd0;background:#17263a}tbody tr:last-child td{border-bottom:0}.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 8px;font-size:.78rem;white-space:nowrap}.tag.green{color:#b6f4d9;border-color:#36775e}.tag.amber{color:#ffe0a1;border-color:#795e2b}.tag.red{color:#ffc1c1;border-color:#80424e}.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 16px;padding:0;list-style:none}.steps li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#101b2a;color:var(--muted);font-size:.85rem}.steps li.active{border-color:#4683a8;color:#d6efff;background:#12283a}.steps li.done{border-color:#36775e;color:#b6f4d9}.list{display:grid;gap:10px}.item-card,.task-card,.issue-card{border:1px solid var(--line);background:#101a29;border-radius:12px;padding:14px}.item-card h3,.task-card h3,.issue-card h3{margin:0 0 6px}.movement-progress{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 4px;padding:0;list-style:none}.movement-progress li{padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#121e2e;color:var(--muted);font-size:.85rem;font-weight:650}.movement-progress li.done{border-color:#36775e;background:#10271f;color:#b6f4d9}.movement-progress li.pending{border-color:#795e2b;background:#2b2417;color:#ffe0a1}.movement-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.comparison-group{min-width:0;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0e1928}.comparison-group h4{margin:0 0 9px;font-size:.9rem}.comparison-states{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.comparison-state{min-width:0;padding:9px;border:1px solid var(--line);border-radius:8px;background:#121e2e}.comparison-state.pending{border-color:#795e2b}.comparison-state.confirmed{border-color:#36775e}.comparison-state-label{display:block;color:var(--muted);font-size:.75rem;font-weight:700}.comparison-state-value{margin:5px 0 0;overflow-wrap:anywhere}.pill-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.divider{height:1px;background:var(--line);margin:18px 0}.hint{font-size:.86rem;color:var(--muted);margin:8px 0 0}.focus-heading{scroll-margin-top:20px}.empty{padding:15px;border:1px dashed #40536b;border-radius:10px;color:var(--muted)}.footnote{border-top:1px solid var(--line);margin-top:28px;padding-top:16px;color:var(--muted);font-size:.85rem}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:900px){.card{grid-column:span 6}.panel.half{grid-column:span 12}.field{grid-column:span 6}.field.wide{grid-column:span 12}.steps{grid-template-columns:repeat(3,1fr)}.top-meta{justify-content:flex-start}header{display:block}.top-meta{margin-top:14px}}@media(max-width:900px){.movement-comparison{grid-template-columns:1fr}}@media(max-width:580px){.shell{padding:17px 13px 36px}.card{grid-column:span 12}.panel{padding:16px}.field,.field.wide{grid-column:span 12}.steps{grid-template-columns:repeat(2,1fr)}.row{align-items:flex-start;flex-direction:column}.nav button{flex:1 1 140px}.demo-banner{padding:13px}.actions .btn{width:100%}table{min-width:600px}.comparison-states{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<div class="shell">
-<header>
-  <div><div class="eyebrow">PLATAFORMA DE ALMOXARIFADO · PROTÓTIPO LOCAL</div><h1>Recebimento e movimentação de equipamentos</h1><p class="sub">Fluxo vertical demonstrativo para galpão e escritório — estado compartilhado nesta página.</p></div>
-  <div class="top-meta"><span class="badge">Somente memória desta aba</span><span class="badge">Sem login ou conexão SAP</span></div>
-</header>
-<div class="demo-banner" role="note"><strong>Demonstração inteiramente fictícia.</strong> Lista, seriais, endereços e eventos são sintéticos e existem só na memória desta página. Recarregar ou fechar apaga as alterações. Não use CSV SAP operacional. Não há login/autorização real, leitura de QR/câmera, backend, persistência ou lançamento SAP.</div>
-<nav class="nav" aria-label="Alternar visão demonstrativa"><button id="nav-yard" type="button" aria-controls="yard-view" aria-pressed="true">Operação no galpão</button><button id="nav-office" type="button" aria-controls="office-view" aria-pressed="false">Revisão no escritório</button><button id="reset-demo" class="btn subtle" type="button">Reiniciar dados demo</button></nav>
-<main>
-<section id="yard-view" class="view active" aria-labelledby="yard-heading">
-<h2 id="yard-heading" class="focus-heading" tabindex="-1">Operação no galpão</h2>
-<ol class="steps" aria-label="Etapas do fluxo demonstrativo"><li id="step-receive" class="active" aria-current="step">1 · Conferir serial</li><li id="step-place">2 · Confirmar recebimento</li><li id="step-map">3 · Configurar endereços</li><li id="step-move">4 · Posicionar / confirmar MUC</li><li id="step-access">5 · Declarar acesso</li><li id="step-office">6 · Conferir no escritório</li></ol>
-<div id="workflow-progress" class="status" role="status" aria-live="polite" aria-atomic="true" style="margin:0 0 16px">Próxima etapa: Conferir serial.</div>
-<section class="panel" aria-labelledby="guided-scenario-title"><h3 id="guided-scenario-title">Começar com um cenário guiado (opcional)</h3><p class="muted small">Carrega dois endereços de catálogo e preenche um serial sintético esperado para facilitar a avaliação. Não confirma recebimento, posição nem movimento; cada etapa física da demonstração ainda precisa de ação explícita.</p><div class="actions"><button id="prepare-guided-scenario" class="btn primary" type="button">Preparar cenário sintético guiado</button></div><div id="guided-scenario-result" class="status" role="status" aria-live="polite" aria-atomic="true" style="margin-top:12px">O cenário é opcional; nenhum dado foi preparado automaticamente.</div></section>
-<div class="grid">
-<div class="card"><div class="muted small">Esperados na lista fictícia</div><div class="metric" id="metric-expected">3</div><div class="muted small">Relação simulada do centro de distribuição</div></div>
-<div class="card"><div class="muted small">Recebidos fisicamente nesta demo</div><div class="metric" id="metric-received">0</div><div class="muted small">Não significa recebimento ou lançamento SAP</div></div>
-<div class="card"><div class="muted small">Endereço físico confirmado</div><div class="metric" id="metric-located">0</div><div class="muted small">Informado manualmente nesta página</div></div>
-<div class="card"><div class="muted small">Pendências demonstrativas</div><div class="metric" id="metric-issues">0</div><div class="muted small">Aguardam revisão humana fora desta demo</div></div>
-<div class="panel half">
-<h3>1. Conferir equipamento físico contra a lista simulada</h3>
-<p class="muted small">Busca manual ilustrativa. A comparação é textual e exata; QR e código de barras não estão ativos. Uma correspondência não confirma recebimento por si só.</p>
-<div class="table-wrap" role="region" aria-label="Lista sintética de seriais esperados, rolável horizontalmente" tabindex="0"><table><thead><tr><th>Serial esperado (sintético)</th><th>Descrição demonstrativa</th><th>Conferência</th></tr></thead><tbody id="expected-rows"></tbody></table></div>
-<div class="divider"></div>
-<form id="serial-form" class="form-grid" novalidate>
-<div class="field wide"><label for="physical-serial">Serial lido/digitado pela pessoa</label><input id="physical-serial" name="physical-serial" autocomplete="off" placeholder="Ex.: SINT-TF-001" aria-describedby="serial-help"></div>
-<div class="field"><button id="check-serial" class="btn primary" type="submit">Conferir serial</button></div>
-</form>
-<p id="serial-help" class="hint">Valor fictício digitado manualmente; nenhum leitor, câmera ou etiqueta real é acessado.</p>
-<div id="serial-result" class="status" role="status" aria-live="polite" aria-atomic="true">Digite um dos seriais sintéticos e selecione “Conferir serial”.</div>
-<div class="actions" style="margin-top:12px"><button id="confirm-receipt" class="btn primary" type="button" disabled>Confirmar recebimento físico (demo)</button></div>
-<p class="hint">A confirmação física demonstrativa não altera saldo nem status SAP. Divergência ou serial desconhecido não entra como equipamento recebido; fica listada para revisão.</p>
-</div>
-<div class="panel">
-<h3>2. Configurar catálogo sintético de endereços do galpão</h3>
-<p class="muted small">Cadastre endereços fictícios para esta sessão usando os componentes configuráveis da especificação. Isto é um catálogo textual, não uma planta visual nem mapa aprovado; nenhuma geometria, capacidade, bloqueio ou segurança é inferida.</p>
-<div class="form-grid">
-<div class="field"><label for="map-warehouse">Galpão/unidade demo</label><input id="map-warehouse" value="GALPAO-DEMO-01" autocomplete="off"></div>
-<div class="field"><label for="map-zone">Zona/família</label><input id="map-zone" placeholder="Ex.: ZONA-DEMO-01" autocomplete="off"></div>
-<div class="field"><label for="map-column">Corredor/coluna</label><input id="map-column" placeholder="Ex.: COL-DEMO-01" autocomplete="off"></div>
-<div class="field"><label for="map-pile">Pilha</label><input id="map-pile" placeholder="Ex.: PILHA-DEMO-01" autocomplete="off"></div>
-<div class="field"><label for="map-depth">Profundidade</label><select id="map-depth"><option value="front">Frente</option><option value="back">Fundo</option></select></div>
-<div class="field"><label for="map-level">Nível</label><select id="map-level"><option value="low">Baixo</option><option value="high">Cima</option></select></div>
-<div class="field"><label for="map-position">Posição</label><input id="map-position" placeholder="Ex.: POS-DEMO-01" autocomplete="off"></div>
-<div class="field"><button id="add-map-address" class="btn primary" type="button">Adicionar endereço sintético ao catálogo</button></div>
-</div>
-<div id="map-result" class="status" role="status" aria-live="polite" aria-atomic="true">Nenhum endereço demo cadastrado. Cadastre posições sintéticas para habilitar o fluxo.</div>
-<div id="map-address-list" class="list" style="margin-top:12px"></div>
-<div class="divider"></div>
-<h3>3. Confirmar posição física do equipamento</h3>
-<p class="muted small">Só equipamentos cujo recebimento físico foi confirmado nesta página aparecem aqui. Selecione um endereço cadastrado e declare se é temporário ou permanente.</p>
-<div class="form-grid">
-<div class="field full"><label for="location-item">Equipamento recebido</label><select id="location-item"><option value="">Nenhum equipamento recebido</option></select></div>
-<div class="field"><label for="location-kind">Tipo de posição</label><select id="location-kind"><option value="temporary">Temporária</option><option value="permanent">Permanente</option></select></div>
-<div class="field wide"><label for="location-address">Endereço no catálogo sintético</label><select id="location-address"><option value="">Cadastre um endereço demo primeiro</option></select></div>
-<div class="field full"><button id="confirm-location" class="btn primary" type="button" disabled>Confirmar endereço físico (demo)</button></div>
-</div>
-<div id="location-result" class="status" role="status" aria-live="polite" aria-atomic="true">A posição ainda não foi informada.</div>
-<p class="hint">Os campos de endereço são configuráveis por galpão na aplicação futura; aqui o catálogo é efêmero e sintético. Nenhuma posição é considerada acessível ou segura por ter sido cadastrada.</p>
-</div>
-<div class="panel">
-<h3>4. Planejar movimentação interna demonstrativa (MUC)</h3>
-<p class="muted small">Planejamento não muda posição. Para esta simulação, só equipamentos atualmente em endereço temporário podem receber uma tarefa ilustrativa.</p>
-<div class="form-grid">
-<div class="field"><label for="move-item">Equipamento em posição temporária</label><select id="move-item"><option value="">Nenhum elegível nesta demo</option></select></div>
-<div class="field wide"><label for="planned-destination">Destino planejado cadastrado</label><select id="planned-destination"><option value="">Cadastre um endereço demo primeiro</option></select></div>
-<div class="field"><label for="move-responsible">Responsável/equipe (texto demo, não autenticado)</label><input id="move-responsible" placeholder="Equipe demonstrativa"></div>
-<div class="field full"><button id="create-movement" class="btn primary" type="button" disabled>Criar rascunho MUC demonstrativo</button></div>
-</div>
-<div id="movement-result" class="status" role="status" aria-live="polite" aria-atomic="true">Não há tarefa MUC demonstrativa.</div>
-<div id="movement-list" class="list" style="margin-top:14px"></div>
-<p class="hint">Retirada e colocação exigem confirmações separadas. A posição atual só muda depois de ambas na simulação. Uma divergência entre destino planejado e posição confirmada fica explícita.</p>
-</div>
-<div class="panel" aria-labelledby="access-confirmation-title">
-<h3 id="access-confirmation-title">5. Declarar acessibilidade física (revisão humana)</h3>
-<p class="muted small">Só selecione equipamento com posição atualmente confirmada e fora de uma movimentação. Uma pessoa precisa declarar que conferiu fisicamente o acesso sem desmontar/remover outros ativos e que a relação de bloqueios está explicitamente vazia. A demonstração não observa o pátio nem valida identidade, evidência, segurança ou capacidade; sem declaração, o item não aparece na lista de candidatos do escritório.</p>
-<div class="form-grid">
-<div class="field"><label for="access-item">Equipamento com posição confirmada</label><select id="access-item"><option value="">Nenhum elegível nesta demo</option></select></div>
-<div class="field wide"><label for="access-responsible">Pessoa/equipe que declara (texto demo, não autenticado)</label><input id="access-responsible" autocomplete="off" placeholder="Pessoa/equipe demonstrativa"></div>
-<div class="check-row"><input id="access-attestation" type="checkbox"><label for="access-attestation">Conferi fisicamente a posição atual. Declaro, somente nesta demonstração, que o equipamento está acessível sem desmontar ou remover outros ativos e que a relação de bloqueios está explicitamente vazia.</label></div>
-<div class="field full"><button id="confirm-accessibility" class="btn primary" type="button" disabled>Registrar declaração humana (demo)</button></div>
-</div>
-<div id="access-result" class="status" role="status" aria-live="polite" aria-atomic="true">Nenhuma declaração de acessibilidade registrada; sem confirmação humana não há candidato.</div>
-<p class="hint">Movimentar o ativo invalida a declaração da posição anterior; após a colocação, uma pessoa precisa avaliar novamente. O resultado é uma lista de itens declarados para revisão, nunca recomendação de retirada real.</p>
-</div>
-<div class="panel" aria-labelledby="resupply-title">
-<h3 id="resupply-title">Fluxo separado · recebimento de ressuprimento sintético</h3>
-<p class="muted small">Exercício independente do recebimento serializado acima. A chegada física e a área temporária de recebimento são confirmações distintas; o staging de recebimento precisa ser diferente do endereço de expedição informado. Contagem, conferência documental, revisão humana e put-away também são etapas separadas. Nenhuma etapa define quando lançar no SAP.</p>
-<div class="status warn" role="note">Carga fictícia: DOC-SINT-001 · MAT-SINT-01 · UN-SINT · quantidades sem vínculo operacional. Estado somente nesta aba; não use documento real.</div>
-<ol class="steps" aria-label="Etapas demonstrativas do recebimento de ressuprimento"><li id="resupply-step-arrival" class="active" aria-current="step">1 · Chegada física</li><li id="resupply-step-staging">2 · Staging de recebimento</li><li id="resupply-step-count">3 · Contagem</li><li id="resupply-step-review">4 · Validação / revisão</li><li id="resupply-step-putaway">5 · Put-away</li></ol>
-<p id="resupply-step-sap" class="status warn" role="note">Estado SAP separado do fluxo físico: procedimento aprovado não informado; nenhum lançamento executado.</p>
-<div class="form-grid" style="margin-top:14px">
-<div class="field"><label for="resupply-receiving-staging">Staging temporário de recebimento</label><input id="resupply-receiving-staging" value="STAGING-RECEBIMENTO-SINT" autocomplete="off"></div>
-<div class="field"><label for="resupply-dispatch-staging">Staging de expedição (referência sintética)</label><input id="resupply-dispatch-staging" value="STAGING-EXPEDICAO-SINT" autocomplete="off"></div>
-<div class="field"><label for="resupply-document-quantity">Quantidade no documento fictício</label><input id="resupply-document-quantity" type="number" min="0" step="any" value="5"></div>
-<div class="field"><label for="resupply-counted-quantity">Quantidade contada na área de recebimento</label><input id="resupply-counted-quantity" type="number" min="0" step="any" value="4"></div>
-<div class="field"><label for="resupply-reviewer">Pessoa revisora (texto demo, não autenticado)</label><input id="resupply-reviewer" autocomplete="off" placeholder="Pessoa demonstrativa"></div>
-<div class="field"><label for="resupply-review-note">Nota de revisão da diferença</label><input id="resupply-review-note" autocomplete="off" placeholder="Obrigatória quando houver diferença"></div> 
-<div class="field"><label for="resupply-procedure-note">Procedimento/estado do lançamento SAP</label><input id="resupply-procedure-note" value="Procedimento aprovado não informado" readonly aria-describedby="resupply-sap-help"></div>
-<p id="resupply-sap-help" class="hint field full">Este campo é apenas informativo e não permite registrar nem executar lançamento SAP.</p>
-<div class="field"><label for="resupply-planned-destination">Destino definitivo planejado</label><input id="resupply-planned-destination" value="ENDERECO-DEFINITIVO-SINT" autocomplete="off"></div>
-<div class="field"><label for="resupply-observed-destination">Destino definitivo observado</label><input id="resupply-observed-destination" value="ENDERECO-DEFINITIVO-SINT" autocomplete="off"></div>
-<div class="field"><label for="resupply-destination-review">Revisão de desvio de destino</label><input id="resupply-destination-review" autocomplete="off" placeholder="Se diferir, revisão humana necessária"></div>
-<div class="field full actions">
-<button id="resupply-confirm-arrival" class="btn" type="button">Confirmar chegada física (demo)</button>
-<button id="resupply-confirm-staging" class="btn" type="button" disabled>Confirmar entrada no staging (demo)</button>
-<button id="resupply-validate" class="btn" type="button" disabled>Validar contagem/documento (demo)</button>
-<button id="resupply-confirm-putaway" class="btn primary" type="button" disabled>Confirmar put-away físico (demo)</button>
-</div></div>
-<div id="resupply-status" class="status warn" role="status" aria-live="polite" aria-atomic="true" style="margin-top:12px">Aguardando confirmação de chegada física.</div>
-<p class="hint">Divergência de quantidade mantém a etapa pendente até uma pessoa informar responsável e nota de revisão. Diferença entre destino planejado e observado exige revisão separada. O status de SAP permanece “procedimento aprovado não informado”; nenhum lançamento é sugerido ou automatizado.</p>
-</div>
-<div class="panel">
-<h3>Fluxo separado · revisar etapas de uma requisição sintética</h3>
-<p class="muted small">Este exercício não está vinculado aos equipamentos ou tarefas MUC acima. Use somente números fictícios para ver a reconciliação entre solicitada, reservada, baixada no SAP (apenas exemplo), separada e entregue (apenas exemplo). Não há pedido real, unidade, leitura QR, confirmação de entrega física ou alteração SAP.</p>
-<div class="form-grid">
-<div class="field"><label for="delivery-requested">Solicitada (demo)</label><input id="delivery-requested" data-delivery-stage="requested" type="number" min="0" step="any" value="10" aria-describedby="delivery-help"></div>
-<div class="field"><label for="delivery-reserved">Reservada (demo)</label><input id="delivery-reserved" data-delivery-stage="reserved" type="number" min="0" step="any" value="8" aria-describedby="delivery-help"></div>
-<div class="field"><label for="delivery-sap-posted">Baixada no SAP (valor fictício)</label><input id="delivery-sap-posted" data-delivery-stage="sap_posted" type="number" min="0" step="any" value="8" aria-describedby="delivery-help"></div>
-<div class="field"><label for="delivery-separated">Separada (demo)</label><input id="delivery-separated" data-delivery-stage="separated" type="number" min="0" step="any" value="6" aria-describedby="delivery-help"></div>
-<div class="field"><label for="delivery-delivered">Entregue (valor demonstrativo, não confirmação real)</label><input id="delivery-delivered" data-delivery-stage="delivered" type="number" min="0" step="any" value="4" aria-describedby="delivery-help"></div>
-<div class="field full"><div id="delivery-preview" class="status warn" role="status" aria-live="polite" aria-atomic="true">Valores fictícios prontos para revisão; nenhuma entrega foi confirmada.</div></div>
-<div class="field full"><button id="record-delivery-review" class="btn primary" type="button">Registrar esta revisão somente na sessão demo</button></div>
-</div>
-<p id="delivery-help" class="hint">A conferência salva apenas estes valores sintéticos em memória nesta página. Qualquer diferença fica para revisão humana; nenhum estorno, causa ou nova entrega é sugerido. Para testar outro cenário, reinicie a demonstração.</p>
-</div>
-</div>
-</section>
-<section id="office-view" class="view" aria-labelledby="office-heading" hidden>
-<h2 id="office-heading" class="focus-heading" tabindex="-1">Revisão no escritório — mesma sessão demonstrativa</h2>
-<div class="demo-banner"><strong>Visão de revisão, não perfil autenticado.</strong> Este painel lê o mesmo objeto em memória usado na tela do galpão. Não há usuário, empresa, permissão, backend ou sincronização reais.</div>
-<div class="panel" role="search" aria-label="Busca local na demonstração do escritório"><h3>Localizar equipamento pelo serial ou endereço</h3><div class="field"><label for="office-search">Texto para buscar no estado desta sessão</label><input id="office-search" type="search" autocomplete="off" placeholder="Ex.: SINT-TF-001 ou GALPAO-DEMO-01 / ..." aria-describedby="office-search-help"></div><p id="office-search-help" class="hint">Filtra equipamentos, endereços do catálogo, tarefas MUC e candidatos demonstrativos. Pendências e quantidades da requisição continuam sempre visíveis e não são ocultadas pela busca.</p><div id="office-search-status" class="status" role="status" aria-live="polite" aria-atomic="true">Filtro limpo; todos os registros demo estão visíveis.</div></div>
-<div class="grid">
-<div class="card"><div class="muted small">Equipamentos recebidos</div><div class="metric" id="office-received">0</div><div class="muted small">Confirmações físicas demonstrativas</div></div>
-<div class="card"><div class="muted small">Sem posição confirmada</div><div class="metric" id="office-unlocated">0</div><div class="muted small">Não são candidatos para retirada</div></div>
-<div class="card"><div class="muted small">Movimentações abertas</div><div class="metric" id="office-open-moves">0</div><div class="muted small">Aguardando confirmações</div></div>
-<div class="card"><div class="muted small">Pendências para revisar</div><div class="metric" id="office-issues">0</div><div class="muted small">Sem causa/estorno inferidos</div></div>
-<div class="panel"><h3>Relação esperada e conferência física</h3><div class="table-wrap" role="region" aria-label="Reconciliação sintética de equipamentos esperados e recebidos, rolável horizontalmente" tabindex="0"><table><thead><tr><th>Serial esperado</th><th>Descrição demonstrativa</th><th>Conferência física nesta demo</th></tr></thead><tbody id="office-expected-rows"></tbody></table></div><p class="hint">Lista inteiramente fictícia; nenhum estado SAP é consultado ou atualizado.</p></div>
-<div class="panel"><h3>Recebimento de ressuprimento · mesma sessão volátil</h3><div id="office-resupply-review" class="list"><div class="empty">Nenhum estado demonstrativo disponível.</div></div><p class="hint">Chegada, staging, conferência, revisão humana e put-away aparecem em etapas distintas. Lançamento SAP aguarda procedimento aprovado; nada é feito automaticamente.</p></div>
-<div class="panel"><h3>Revisão de quantidades da requisição sintética</h3><div id="office-delivery-review" class="list"><div class="empty">Nenhuma revisão de quantidades registrada nesta sessão demo.</div></div><p class="hint">A visão do escritório lê a mesma revisão transitória. Valores coincidentes não comprovam entrega, autorização ou identidade; diferenças não acionam estorno nem nova entrega.</p></div>
-<div class="panel"><h3>Catálogo de endereços configurados nesta sessão demo</h3><div id="office-map-addresses" class="list"></div><p class="hint">Catálogo estruturado e fictício, não é planta visual nem mapa aprovado; sua existência não confirma localização, acessibilidade ou segurança operacional.</p></div>
-<div class="panel half"><h3>Equipamentos recebidos e localização</h3><div id="office-items" class="list"></div></div>
-<div class="panel half"><h3>Tarefas MUC demonstrativas</h3><div id="office-tasks" class="list"></div></div>
-<div class="panel"><h3>Candidatos com acessibilidade declarada (não são recomendação operacional)</h3><div id="office-access-candidates" class="list"></div><div class="status warn" style="margin-top:12px">Só aparecem itens com posição confirmada, declaração humana explícita de acesso sem desmontagem e relação de bloqueios explicitamente vazia. Isso reproduz uma declaração fictícia; não comprova a situação física, segurança, capacidade, autorização nem que o ativo esteja pronto para retirada. Sem evidência informada, o item é excluído.</div></div>
-<div class="panel"><h3>Pendências para revisão</h3><div id="office-issue-list" class="list"></div><p class="hint" style="margin-top:12px">Recebimento físico e eventual lançamento SAP permanecem estados separados; nenhum lançamento SAP foi consultado ou executado.</p></div>
-</div>
-</section>
-</main>
-<footer class="footnote">Protótipo local Desktop-first, com layout adaptativo para celular/tablet. Funciona apenas na memória da página quando JavaScript está habilitado. Sem QR, câmera, SAP, persistência, autenticação, isolamento multiempresa, serviço compartilhado, PWA instalável, APK ou modo TV validado.</footer>
-</div>
-<script>
-(() => {
-  'use strict';
-  const expected = Object.freeze([
-    Object.freeze({serial:'SINT-TF-001', description:'Transformador fictício · unidade A'}),
-    Object.freeze({serial:'SINT-TF-002', description:'Transformador fictício · unidade B'}),
-    Object.freeze({serial:'SINT-REG-003', description:'Regulador fictício · unidade C'})
-  ]);
-  const deliveryStages=Object.freeze([
-    Object.freeze({key:'requested',label:'Solicitada',id:'delivery-requested',initial:'10'}),
-    Object.freeze({key:'reserved',label:'Reservada',id:'delivery-reserved',initial:'8'}),
-    Object.freeze({key:'sap_posted',label:'Baixada no SAP (valor fictício)',id:'delivery-sap-posted',initial:'8'}),
-    Object.freeze({key:'separated',label:'Separada',id:'delivery-separated',initial:'6'}),
-    Object.freeze({key:'delivered',label:'Entregue (valor demonstrativo)',id:'delivery-delivered',initial:'4'})
-  ]);
-  let state;
-  let checkedSerial = '';
-  const byId = id => document.getElementById(id);
-  const make = (tag, className, text) => {
-    const el = document.createElement(tag);
-    if (className) el.className = className;
-    if (text !== undefined) el.textContent = text;
-    return el;
-  };
-  function freshState(){ return {received:[], issues:[], movements:[], mapAddresses:[], deliveryReview:null, resupply:{arrivalConfirmed:false,stagingConfirmed:false,validated:false,putawayConfirmed:false}, guidedScenarioLoaded:false, officeVisited:false, nextIssue:1}; }
-  function markOfficeReviewStale(){state.officeVisited=false;}
-  function addIssue(kind, message, serial=''){
-    markOfficeReviewStale(); state.issues.push({kind, message, serial, reviewed:false});
-  }
-  function setStatus(id, message, tone=''){
-    const el=byId(id); el.textContent=message; el.className='status'+(tone?' '+tone:'');
-  }
-  function setOptions(select, entries, emptyLabel){
-    select.replaceChildren();
-    const empty=make('option','',emptyLabel); empty.value=''; select.append(empty);
-    for(const item of entries){const option=make('option','',item.label); option.value=item.value; select.append(option);}
-  }
-  function mapAddressOptions(){return state.mapAddresses.map(address=>({value:address.label,label:address.label}));}
-  function addressRecord(warehouse,zone,column,pile,depth,level,position){
-    return {warehouse,zone,column,pile,depth,level,position,label:[warehouse,zone,column,pile,depth==='front'?'FRENTE':'FUNDO',level==='low'?'BAIXO':'CIMA',position].join(' / ')};
-  }
-  function addAddressRecord(address){
-    if(state.mapAddresses.some(existing=>existing.label===address.label))return false;
-    markOfficeReviewStale(); state.mapAddresses.push(address); return true;
-  }
-  function officeSearchQuery(){return byId('office-search').value.trim().toLocaleLowerCase('pt-BR');}
-  function officeSearchMatches(values){
-    const query=officeSearchQuery();
-    return !query||values.some(value=>String(value??'').toLocaleLowerCase('pt-BR').includes(query));
-  }
-  function renderOfficeSearchStatus(){
-    const query=byId('office-search').value.trim();
-    const items=state.received.filter(item=>officeSearchMatches([item.serial,item.description,item.location,positionLabel(item)])).length;
-    const addresses=state.mapAddresses.filter(address=>officeSearchMatches([address.warehouse,address.label])).length;
-    const moves=state.movements.filter(task=>officeSearchMatches([task.serial,task.plannedSource,task.observedSource,task.confirmedSource,task.plannedDestination,task.observedDestination,task.confirmedDestination])).length;
-    const candidates=state.received.filter(item=>isAccessCandidate(item)&&officeSearchMatches([item.serial,item.description,item.location,item.accessDeclaredBy])).length;
-    byId('office-search-status').textContent=query?'Filtro local “'+query+'”: '+items+' equipamento(s), '+addresses+' endereço(s), '+moves+' tarefa(s) e '+candidates+' candidato(s). Pendências e revisão de quantidades seguem visíveis sem filtro.':'Filtro limpo; todos os registros demo estão visíveis.';
-  }
-  function renderMapAddresses(targetId, searchable=false){
-    const target=byId(targetId); target.replaceChildren();
-    const addresses=searchable?state.mapAddresses.filter(address=>officeSearchMatches([address.warehouse,address.label])):state.mapAddresses;
-    if(!addresses.length){target.append(make('div','empty',state.mapAddresses.length?'Nenhum endereço corresponde à busca desta sessão.':'Nenhum endereço configurado nesta sessão demonstrativa.'));return;}
-    for(const address of addresses){ 
-      const card=make('article','item-card');
-      card.append(make('h3','',address.warehouse));
-      card.append(make('p','',address.label));
-      target.append(card);
-    }
-  }
-  function positionLabel(item){
-    if(item.moving) return 'Em movimentação — posição atual não confirmada';
-    if(!item.location) return 'Localização a confirmar';
-    return item.locationKind==='temporary'?'Temporária: '+item.location:'Permanente: '+item.location;
-  }
-  function activeMovementFor(serial){return state.movements.find(m=>m.serial===serial&&!m.complete);}
-  function isAccessCandidate(item){return Boolean(item.location&&item.locationConfirmed&&!item.moving&&item.accessibilityConfirmed===true&&Array.isArray(item.blockers)&&item.blockers.length===0);}
-  function renderExpected(){
-    for(const bodyId of ['expected-rows','office-expected-rows']){
-      const body=byId(bodyId); body.replaceChildren();
-      for(const entry of expected){
-        const tr=make('tr');
-        tr.append(make('td','',entry.serial),make('td','',entry.description));
-        const received=state.received.some(item=>item.serial===entry.serial);
-        tr.append(make('td','',received?'Recebimento físico demo confirmado':'Aguardando conferência'));
-        body.append(tr);
-      }
-    }
-  }
-  function renderItemCards(targetId){
-    const target=byId(targetId); target.replaceChildren();
-    if(!state.received.length){target.append(make('div','empty','Nenhum equipamento recebido nesta sessão demo.'));return;}
-    const items=state.received.filter(item=>officeSearchMatches([item.serial,item.description,item.location,positionLabel(item)]));
-    if(!items.length){target.append(make('div','empty','Nenhum equipamento corresponde ao serial ou endereço buscado.'));return;}
-    for(const item of items){ 
-      const card=make('article','item-card');
-      card.append(make('h3','',item.serial));
-      card.append(make('p','muted small',item.description));
-      card.append(make('p','',positionLabel(item)));
-      const row=make('div','pill-row');
-      row.append(make('span','tag green','Recebimento físico · demo'));
-      row.append(make('span','tag amber','SAP não consultado/não lançado'));
-      if(item.locationKind==='temporary'&&!item.moving) row.append(make('span','tag amber','Endereço temporário'));
-      if(item.moving) row.append(make('span','tag amber','Movimentação pendente'));
-      row.append(make('span',isAccessCandidate(item)?'tag green':'tag amber',isAccessCandidate(item)?'Acesso declarado por pessoa':'Acesso não confirmado'));
-      if(isAccessCandidate(item)) card.append(make('p','muted small','Declaração demonstrativa por: '+item.accessDeclaredBy+' · não autenticada'));
-      card.append(row); target.append(card);
-    }
-  }
-  function renderAccessCandidates(){
-    const target=byId('office-access-candidates'); target.replaceChildren();
-    const allCandidates=state.received.filter(isAccessCandidate);
-    const candidates=allCandidates.filter(item=>officeSearchMatches([item.serial,item.description,item.location,item.accessDeclaredBy]));
-    if(!allCandidates.length){target.append(make('div','empty','Nenhum candidato demonstrativo: posição, acesso sem desmontagem e bloqueios explicitamente vazios precisam de confirmação humana.'));return;}
-    if(!candidates.length){target.append(make('div','empty','Nenhum candidato corresponde à busca desta sessão.'));return;}
-    for(const item of candidates){ 
-      const card=make('article','item-card');
-      card.append(make('h3','',item.serial+' · declaração de acesso demo'));
-      card.append(make('p','small',item.description));
-      card.append(make('p','small','Posição atual confirmada nesta sessão: '+positionLabel(item)));
-      card.append(make('p','muted small','Pessoa/equipe informada (não autenticada): '+item.accessDeclaredBy));
-      card.append(make('span','tag green','Declaração humana · bloqueios declarados vazios'));
-      target.append(card);
-    }
-  }
-  function renderIssues(targetId){
-    const target=byId(targetId); target.replaceChildren();
-    const open=state.issues.filter(issue=>!issue.reviewed);
-    if(!open.length){target.append(make('div','empty','Nenhuma divergência demonstrativa registrada.'));return;}
-    for(const issue of open){
-      const card=make('article','issue-card');
-      const title=issue.kind==='serial_mismatch'?'Serial fora da lista simulada':issue.kind==='duplicate_serial'?'Serial já recebido nesta sessão':issue.kind==='source_mismatch'?'Origem confirmada diverge do planejado':issue.kind==='delivery_quantity_mismatch'?'Divergência nas quantidades da requisição':'Destino confirmado diverge do planejado';
-      card.append(make('h3','',title));
-      card.append(make('p','',issue.message));
-      if(issue.serial) card.append(make('p','muted small','Referência digitada: '+issue.serial));
-      target.append(card);
-    }
-  }
-  function resupplyValues(){
-    const quantity=id=>{const raw=byId(id).value;return raw!==''&&Number.isFinite(Number(raw))&&Number(raw)>=0?Number(raw):null;};
-    return {receiving:byId('resupply-receiving-staging').value.trim(),dispatch:byId('resupply-dispatch-staging').value.trim(),document:quantity('resupply-document-quantity'),counted:quantity('resupply-counted-quantity'),reviewer:byId('resupply-reviewer').value.trim(),note:byId('resupply-review-note').value.trim(),planned:byId('resupply-planned-destination').value.trim(),observed:byId('resupply-observed-destination').value.trim(),destinationReview:byId('resupply-destination-review').value.trim()};
-  }
-  function resupplyStatus(){
-    const r=state.resupply,v=resupplyValues();
-    if(!r.arrivalConfirmed)return 'Aguardando confirmação de chegada física.';
-    if(!r.stagingConfirmed)return 'Chegada física confirmada nesta demo; aguardando confirmação no staging temporário de recebimento.';
-    if(v.document===null||v.counted===null)return 'Staging de recebimento confirmado; documento e contagem precisam de quantidades válidas.';
-    if(v.document!==v.counted&&!r.validated)return 'Divergência de contagem ('+v.document+' no documento; '+v.counted+' contado): pendente de revisão humana; put-away bloqueado.';
-    if(!r.validated)return 'Contagem disponível; aguardando validação humana explícita.';
-    if(!v.observed)return 'Validado nesta demo; aguardando observação do destino definitivo.';
-    if(v.observed!==v.planned&&!v.destinationReview)return 'Destino observado difere do planejado; revisão humana de destino pendente.';
-    if(!r.putawayConfirmed)return 'Conferência validada; aguardando confirmação humana de put-away.';
-    return 'Put-away confirmado nesta demo para '+v.observed+'. Lançamento SAP não executado; procedimento aprovado não informado.';
-  }
-  function renderResupply(){
-    const r=state.resupply,v=resupplyValues();
-    byId('resupply-confirm-arrival').disabled=r.arrivalConfirmed;
-    byId('resupply-confirm-staging').disabled=!r.arrivalConfirmed||r.stagingConfirmed||!v.receiving||!v.dispatch||v.receiving===v.dispatch;
-    byId('resupply-validate').disabled=!r.stagingConfirmed||r.validated||v.document===null||v.counted===null||!v.reviewer||(v.document!==v.counted&&!v.note);
-    byId('resupply-confirm-putaway').disabled=!r.validated||r.putawayConfirmed||!v.planned||!v.observed||v.planned===v.receiving||v.observed===v.receiving||v.planned===v.dispatch||v.observed===v.dispatch||(v.observed!==v.planned&&!v.destinationReview);
-    const status=resupplyStatus();
-    const stepIds=['resupply-step-arrival','resupply-step-staging','resupply-step-count','resupply-step-review','resupply-step-putaway'];
-    const done=[r.arrivalConfirmed,r.stagingConfirmed,r.stagingConfirmed&&v.document!==null&&v.counted!==null,r.validated,r.putawayConfirmed];
-    const active=done.findIndex(value=>!value);
-    stepIds.forEach((id,index)=>{const step=byId(id);step.classList.toggle('done',done[index]);step.classList.toggle('active',index===active);if(index===active)step.setAttribute('aria-current','step');else step.removeAttribute('aria-current');});
-    byId('resupply-step-sap').textContent='Estado SAP separado do fluxo físico: procedimento aprovado não informado; nenhum lançamento executado.';
-    byId('resupply-status').textContent=status;
-    byId('resupply-status').className='status '+(r.putawayConfirmed?'ok':'warn');
-    const target=byId('office-resupply-review');target.replaceChildren();
-    const card=make('article','item-card');card.append(make('h3','','DOC-SINT-001 · MAT-SINT-01 · UN-SINT'));
-    const stages=[['Chegada física',r.arrivalConfirmed?'Confirmada nesta demo':'Pendente'],['Staging de recebimento',r.stagingConfirmed?v.receiving||'Confirmado':'Pendente'],['Staging de expedição',v.dispatch||'Não informado'],['Documento / contado',String(v.document??'—')+' / '+String(v.counted??'—')],['Validação humana',r.validated?'Confirmada por '+(v.reviewer||'pessoa informada'):'Pendente'],['Put-away planejado',v.planned||'Não informado'],['Put-away observado',v.observed||'Não informado'],['Put-away confirmado',r.putawayConfirmed?'Sim, nesta demo':'Não'],['SAP','Procedimento aprovado não informado; nenhum lançamento executado']];
-    for(const [label,value] of stages)card.append(make('p','small',label+': '+value));
-    card.append(make('span',r.putawayConfirmed?'tag green':'tag amber',status));
-    if(v.document!==null&&v.counted!==null&&v.document!==v.counted){
-      const reviewed=r.validated&&Boolean(v.note);
-      const note=reviewed?'Diferença de quantidade revisada nesta demo por '+(v.reviewer||'pessoa informada')+': '+v.note:'Diferença de quantidade: pendente de validação/revisão humana.';
-      card.append(make('p',reviewed?'tag green':'tag amber',note));
-    }
-    if(v.planned&&v.observed&&v.planned!==v.observed){
-      const reviewed=Boolean(v.destinationReview);
-      const note=reviewed?'Desvio de destino com nota de revisão informada nesta demo: '+v.destinationReview:'Desvio de destino planejado/observado pendente de revisão humana.';
-      card.append(make('p',reviewed?'tag green':'tag amber',note));
-    }
-    target.append(card);
-  }
-  function renderDeliveryOffice(){
-    const target=byId('office-delivery-review'); target.replaceChildren();
-    const review=state.deliveryReview;
-    if(!review){target.append(make('div','empty','Nenhuma revisão de quantidades registrada nesta sessão demo.'));return;}
-    const card=make('article','item-card');
-    card.append(make('h3','','Linha inteiramente sintética · sem vínculo com pedido real'));
-    for(const stage of deliveryStages) card.append(make('p','small',stage.label+': '+review.quantities[stage.key]));
-    card.append(make('span',review.differentStages.length?'tag red':'tag green',review.differentStages.length?'Pendência para revisão humana — demo':'Valores coincidem nesta demo; não comprovam entrega'));
-    if(review.differentStages.length) card.append(make('p','muted small','Diferentes da solicitada: '+review.differentStages.map(stage=>stage.label).join(', ')+'.'));
-    target.append(card);
-  }
-  function readDeliveryDraft(){
-    const values={};
-    for(const stage of deliveryStages){
-      const raw=byId(stage.id).value;
-      if(raw===''||!Number.isFinite(Number(raw))||Number(raw)<0)return {valid:false,values:{},differentStages:[]};
-      values[stage.key]=Number(raw);
-    }
-    const differentStages=deliveryStages.filter(stage=>stage.key!=='requested'&&values[stage.key]!==values.requested);
-    return {valid:true,values,differentStages};
-  }
-  function updateDeliveryPreview(){
-    const draft=readDeliveryDraft();
-    if(!draft.valid){setStatus('delivery-preview','Preencha os cinco campos com quantidades fictícias não negativas para revisar. Nenhum valor foi salvo.','warn');return;}
-    if(draft.differentStages.length){setStatus('delivery-preview','Divergência demonstrativa versus solicitada: '+draft.differentStages.map(stage=>stage.label).join(', ')+'. Registre para compartilhar esta pendência com o escritório.','warn');return;}
-    setStatus('delivery-preview','Os cinco valores coincidem neste exemplo. Isso não comprova entrega, autorização, identidade ou lançamento SAP.','ok');
-  }
-  function prepareGuidedScenario(){
-    if(state.guidedScenarioLoaded)return;
-    const addresses=[
-      addressRecord('GALPAO-DEMO-01','ZONA-PATIO-DEMO','COL-DEMO-01','PILHA-DEMO-A','front','low','POS-TEMP-DEMO-01'),
-      addressRecord('GALPAO-DEMO-01','ZONA-PATIO-DEMO','COL-DEMO-02','PILHA-DEMO-B','back','high','POS-DEST-DEMO-01')
-    ];
-    let added=0; for(const address of addresses)if(addAddressRecord(address))added++;
-    state.guidedScenarioLoaded=true;
-    byId('physical-serial').value=expected[0].serial; checkedSerial=''; byId('confirm-receipt').disabled=true;
-    setStatus('guided-scenario-result','Cenário pronto nesta sessão: '+added+' endereço(s) sintético(s) e '+expected[0].serial+' pré-preenchido. Nenhum equipamento foi conferido ou recebido.','ok');
-    setStatus('map-result','Catálogo preparado com endereços apenas textuais e fictícios. Cadastro não confirma localização, acessibilidade ou segurança.','warn');
-    setStatus('serial-result','Serial sintético pré-preenchido; ainda não conferido. Use “Conferir serial” e, se desejar, a confirmação física de demonstração separadamente. SAP não consultado.','warn');
-    render(); byId('physical-serial').focus();
-  }
-  function recordDeliveryReview(){
-    const draft=readDeliveryDraft();
-    if(!draft.valid){setStatus('delivery-preview','Preencha os cinco campos com quantidades fictícias não negativas. Nada foi registrado.','error');return;}
-    const review={quantities:draft.values,differentStages:draft.differentStages};
-    markOfficeReviewStale(); state.deliveryReview=review;
-    if(review.differentStages.length){
-      const amounts=deliveryStages.map(stage=>stage.label+': '+review.quantities[stage.key]).join('; ');
-      addIssue('delivery_quantity_mismatch','As cinco quantidades demonstrativas não coincidem. Diferentes da solicitada: '+review.differentStages.map(stage=>stage.label).join(', ')+'. Valores registrados nesta demo: '+amounts+'. Revisão humana necessária; nenhuma causa, estorno ou nova entrega é inferida.');
-      setStatus('delivery-preview','Revisão demo registrada. A divergência ficou visível no escritório; nenhuma entrega ou lançamento SAP foi confirmado.','warn');
-    }else setStatus('delivery-preview','Revisão demo registrada. Os cinco valores coincidem, mas isso não comprova entrega física nem lançamento SAP.','ok');
-    render();
-  }
-  function renderMovementCards(targetId, interactive){
-    const target=byId(targetId); target.replaceChildren();
-    if(!state.movements.length){target.append(make('div','empty','Nenhuma tarefa de movimentação demonstrativa.'));return;}
-    const tasks=interactive?state.movements:state.movements.filter(task=>officeSearchMatches([task.serial,task.plannedSource,task.observedSource,task.confirmedSource,task.plannedDestination,task.observedDestination,task.confirmedDestination]));
-    if(!tasks.length){target.append(make('div','empty','Nenhuma tarefa corresponde à busca desta sessão.'));return;}
-    for(const task of tasks){ 
-      const card=make('article','task-card');
-      card.append(make('h3','',task.serial+' · movimentação MUC demo'));
-      card.append(make('p','small','Responsável informado (não autenticado): '+task.responsible));
-      const comparison=make('div','movement-comparison');
-      const positionGroup=(title,planned,observed,confirmed,confirmedValue)=>{
-        const group=make('section','comparison-group'); group.append(make('h4','',title));
-        const states=make('div','comparison-states');
-        const entries=[
-          {label:'Planejada',value:planned,tone:''},
-          {label:observed?'Observada · aguarda confirmação':'Observada · ainda não informada',value:observed||'—',tone:observed?'pending':''},
-          {label:confirmed?'Confirmada pela pessoa':'Confirmação pendente',value:confirmed?confirmedValue:'—',tone:confirmed?'confirmed':'pending'}
-        ];
-        for(const entry of entries){const cell=make('div','comparison-state'+(entry.tone?' '+entry.tone:''));cell.append(make('span','comparison-state-label',entry.label),make('p','comparison-state-value',entry.value));states.append(cell);}
-        group.append(states); return group;
-      };
-      comparison.append(positionGroup('Origem',task.plannedSource,task.observedSource,task.withdrawalConfirmed,task.confirmedSource),positionGroup('Destino',task.plannedDestination,task.observedDestination,task.placementConfirmed,task.confirmedDestination));
-      card.append(comparison);
-      const progress=make('ol','movement-progress'); progress.setAttribute('aria-label','Confirmações da tarefa MUC demonstrativa');
-      const withdrawal=make('li',task.withdrawalConfirmed?'done':'pending',task.withdrawalConfirmed?'✓ Retirada confirmada nesta demo':'1 · Aguardando confirmação da retirada');
-      withdrawal.setAttribute('aria-label',task.withdrawalConfirmed?'Retirada confirmada nesta demo':'Retirada ainda pendente');
-      const placement=make('li',task.placementConfirmed?'done':'pending',task.placementConfirmed?'✓ Colocação confirmada nesta demo':'2 · Aguardando confirmação da colocação');
-      placement.setAttribute('aria-label',task.placementConfirmed?'Colocação confirmada nesta demo':'Colocação ainda pendente');
-      progress.append(withdrawal,placement); card.append(progress);
-      if(task.complete){
-        card.append(make('span','tag green','Ambas as confirmações registradas nesta demo'));
-      } else card.append(make('span','tag amber','Tarefa demonstrativa pendente'));
-      if(task.sourceDiffers) card.append(make('span','tag red','Origem observada difere do plano — revisar'));
-      if(task.destinationDiffers) card.append(make('span','tag red','Destino confirmado difere do planejado — revisar'));
-      if(interactive&&!task.complete){
-        const row=make('div','actions');
-        if(!task.withdrawalConfirmed){
-          const field=make('div','field wide');
-          const label=make('label','','Origem realmente observada pela pessoa'); label.htmlFor='actual-source-'+task.id;
-          const sourceSelect=make('select'); sourceSelect.id='actual-source-'+task.id;
-          setOptions(sourceSelect,mapAddressOptions(),'Selecione a origem observada no catálogo demo');
-          sourceSelect.value=task.observedSource||'';
-          sourceSelect.addEventListener('change',()=>{task.observedSource=sourceSelect.value; markOfficeReviewStale();});
-          field.append(label,sourceSelect); row.append(field);
-          const withdraw=make('button','btn','Confirmar retirada da origem observada (demo)'); withdraw.type='button'; withdraw.disabled=!sourceSelect.value;
-          sourceSelect.addEventListener('change',()=>{withdraw.disabled=!sourceSelect.value;});
-          withdraw.addEventListener('click',()=>confirmWithdrawal(task.id,sourceSelect.value)); row.append(withdraw);
-        } else {
-          const field=make('div','field wide');
-          const label=make('label','', 'Posição final observada pela pessoa'); label.htmlFor='actual-destination-'+task.id;
-          const destinationSelect=make('select'); destinationSelect.id='actual-destination-'+task.id;
-          setOptions(destinationSelect,mapAddressOptions(),'Selecione a posição observada no catálogo demo');
-          destinationSelect.value=task.observedDestination||'';
-          destinationSelect.addEventListener('change',()=>{task.observedDestination=destinationSelect.value; markOfficeReviewStale();});
-          field.append(label,destinationSelect); row.append(field);
-          const kindField=make('div','field'); const kindLabel=make('label','','Tipo da posição confirmada'); kindLabel.htmlFor='actual-kind-'+task.id;
-          const kindSelect=make('select'); kindSelect.id='actual-kind-'+task.id;
-          for(const [value,labelText] of [['permanent','Permanente'],['temporary','Temporária']]){const option=make('option','',labelText);option.value=value;kindSelect.append(option);}
-          kindSelect.value=task.destinationKind||'permanent'; kindSelect.addEventListener('change',()=>{task.destinationKind=kindSelect.value;});
-          kindField.append(kindLabel,kindSelect); row.append(kindField);
-          const place=make('button','btn primary','Confirmar colocação nesta posição (demo)'); place.type='button'; place.disabled=!destinationSelect.value;
-          destinationSelect.addEventListener('change',()=>{place.disabled=!destinationSelect.value;});
-          place.addEventListener('click',()=>confirmPlacement(task.id,destinationSelect.value,kindSelect.value)); row.append(place);
-        }
-        card.append(row);
-      }
-      target.append(card);
-    }
-  }
-  function coreFlowComplete(){
-    return state.received.length>0&&state.mapAddresses.length>0&&state.received.every(item=>Boolean(item.location)&&item.locationConfirmed&&!item.moving)&&state.movements.every(movement=>movement.complete)&&state.received.some(isAccessCandidate);
-  }
-  function updateWorkflowProgress(){
-    const labels=['Conferir serial','Confirmar recebimento','Configurar endereços','Posicionar / confirmar MUC','Declarar acesso físico','Conferir no escritório'];
-    const coreDone=[Boolean(checkedSerial||state.received.length),state.received.length>0,state.mapAddresses.length>0,state.received.length>0&&state.received.every(item=>Boolean(item.location)&&item.locationConfirmed&&!item.moving)&&state.movements.every(movement=>movement.complete),state.received.some(isAccessCandidate)];
-    const completed=[...coreDone,coreFlowComplete()&&state.officeVisited];
-    const activeIndex=completed.findIndex(done=>!done);
-    const ids=['step-receive','step-place','step-map','step-move','step-access','step-office'];
-    ids.forEach((id,index)=>{
-      const step=byId(id),active=index===activeIndex;
-      step.classList.toggle('done',completed[index]); step.classList.toggle('active',active);
-      if(active)step.setAttribute('aria-current','step'); else step.removeAttribute('aria-current');
-    });
-    const status=byId('workflow-progress');
-    const openIssues=state.issues.filter(issue=>!issue.reviewed).length;
-    if(activeIndex>=0)status.textContent='Próxima etapa: '+labels[activeIndex]+'. As etapas marcadas como concluídas referem-se somente a esta demonstração.';
-    else if(openIssues)status.textContent='Etapas demonstrativas percorridas; '+openIssues+' pendência(s) permanecem visíveis para revisão humana. Nada foi enviado ou persistido.';
-    else status.textContent='Etapas demonstrativas percorridas. O estado continua apenas na memória desta aba.';
-  }
-  function render(){
-    renderExpected();
-    const received=state.received.length, located=state.received.filter(i=>i.location&&!i.moving).length;
-    const openMoves=state.movements.filter(m=>!m.complete).length, openIssues=state.issues.filter(i=>!i.reviewed).length;
-    byId('metric-received').textContent=String(received); byId('metric-located').textContent=String(located); byId('metric-issues').textContent=String(openIssues);
-    byId('office-received').textContent=String(received); byId('office-unlocated').textContent=String(state.received.filter(i=>!i.location||i.moving).length);
-    byId('office-open-moves').textContent=String(openMoves); byId('office-issues').textContent=String(openIssues);
-    const eligible=state.received.filter(i=>i.locationKind==='temporary'&&i.location&&!i.moving&&!activeMovementFor(i.serial));
-    setOptions(byId('location-item'),state.received.filter(i=>!i.location&&!i.moving).map(i=>({value:i.serial,label:i.serial+' · '+i.description})),'Selecione um equipamento sem endereço');
-    setOptions(byId('move-item'),eligible.map(i=>({value:i.serial,label:i.serial+' · '+i.location})),'Nenhum equipamento temporário sem tarefa');
-    setOptions(byId('location-address'),mapAddressOptions(),'Cadastre um endereço demo primeiro');
-    setOptions(byId('planned-destination'),mapAddressOptions(),'Cadastre um endereço demo primeiro');
-    setOptions(byId('access-item'),state.received.filter(item=>item.location&&item.locationConfirmed&&!item.moving).map(item=>({value:item.serial,label:item.serial+' · '+item.location})),'Nenhum equipamento elegível nesta demo');
-    byId('confirm-location').disabled=!byId('location-item').value||!byId('location-address').value;
-    byId('create-movement').disabled=!byId('move-item').value||!byId('planned-destination').value;
-    updateAccessControls();
-    renderMovementCards('movement-list',true); renderItemCards('office-items'); renderMovementCards('office-tasks',false); renderIssues('office-issue-list'); renderAccessCandidates(); renderMapAddresses('map-address-list'); renderMapAddresses('office-map-addresses',true); renderDeliveryOffice(); renderResupply(); renderOfficeSearchStatus();
-    for(const stage of deliveryStages) byId(stage.id).disabled=Boolean(state.deliveryReview);
-    byId('record-delivery-review').disabled=Boolean(state.deliveryReview);
-    byId('prepare-guided-scenario').disabled=state.guidedScenarioLoaded;
-    updateWorkflowProgress();
-  }
-  function checkSerial(value){
-    const serial=value; checkedSerial=''; byId('confirm-receipt').disabled=true;
-    if(!serial.trim()){setStatus('serial-result','Informe um serial sintético.','warn');return;}
-    if(state.received.some(item=>item.serial===serial)){
-      addIssue('duplicate_serial','O serial corresponde à lista, mas já foi recebido nesta sessão demonstrativa.',serial);
-      setStatus('serial-result','Serial esperado, porém duplicado nesta demo. Não será registrado outra vez; a ocorrência aparece para revisão.','warn'); render(); return;
-    }
-    const expectedEntry=expected.find(entry=>entry.serial===serial);
-    if(!expectedEntry){
-      addIssue('serial_mismatch','O valor digitado não corresponde exatamente a nenhum serial esperado da lista sintética. Nenhum equipamento foi incluído no recebimento.',serial);
-      setStatus('serial-result','Sem correspondência exata na lista simulada. Não registrar como recebido; ocorrência encaminhada à revisão demo.','error'); render(); return;
-    }
-    checkedSerial=serial; byId('confirm-receipt').disabled=false;
-    setStatus('serial-result','Correspondência exata na lista sintética para '+serial+'. Ainda não é confirmação de recebimento: use o botão abaixo somente para simular a conferência física. SAP não consultado.','ok'); render();
-  }
-  byId('serial-form').addEventListener('submit',event=>{event.preventDefault();checkSerial(byId('physical-serial').value);});
-  byId('physical-serial').addEventListener('input',()=>{
-    if(checkedSerial&&byId('physical-serial').value!==checkedSerial){
-      checkedSerial=''; byId('confirm-receipt').disabled=true;
-      setStatus('serial-result','O valor mudou depois da conferência; confira o serial novamente antes de confirmar o recebimento.','warn'); render();
-    }
-  });
-  byId('prepare-guided-scenario').addEventListener('click',prepareGuidedScenario);
-  byId('confirm-receipt').addEventListener('click',()=>{
-    if(!checkedSerial||!expected.some(entry=>entry.serial===checkedSerial)||state.received.some(item=>item.serial===checkedSerial))return;
-    const entry=expected.find(item=>item.serial===checkedSerial);
-    markOfficeReviewStale(); state.received.push({serial:entry.serial,description:entry.description,receivedPhysically:true,location:'',locationKind:'',locationConfirmed:false,moving:false,accessibilityConfirmed:false,blockers:null,accessDeclaredBy:''});
-    setStatus('serial-result','Recebimento físico confirmado somente nesta sessão demonstrativa para '+entry.serial+'. Nenhum lançamento SAP ocorreu.','ok');
-    checkedSerial=''; byId('physical-serial').value=''; byId('confirm-receipt').disabled=true; render();
-  });
-  byId('add-map-address').addEventListener('click',()=>{
-    const warehouse=byId('map-warehouse').value.trim(), zone=byId('map-zone').value.trim(), column=byId('map-column').value.trim(), pile=byId('map-pile').value.trim(), position=byId('map-position').value.trim();
-    if(!warehouse||!zone||!column||!pile||!position){setStatus('map-result','Preencha galpão, zona/família, corredor/coluna, pilha e posição para cadastrar o endereço sintético.','warn');return;}
-    const depth=byId('map-depth').value, level=byId('map-level').value;
-    const address=addressRecord(warehouse,zone,column,pile,depth,level,position);
-    if(!addAddressRecord(address)){setStatus('map-result','Esse endereço sintético já existe neste catálogo; nenhuma duplicata foi adicionada.','warn');return;}
-    setStatus('map-result','Endereço estruturado adicionado somente ao catálogo desta sessão demonstrativa. Não é uma posição operacional aprovada.','ok'); render();
-  });
-  byId('location-item').addEventListener('change',()=>{byId('confirm-location').disabled=!byId('location-item').value||!byId('location-address').value;});
-  byId('location-address').addEventListener('change',()=>{byId('confirm-location').disabled=!byId('location-item').value||!byId('location-address').value;});
-  function updateAccessControls(){
-    const item=state.received.find(candidate=>candidate.serial===byId('access-item').value);
-    byId('confirm-accessibility').disabled=!item||!item.locationConfirmed||item.moving||!byId('access-attestation').checked||!byId('access-responsible').value.trim();
-  }
-  byId('access-item').addEventListener('change',()=>{byId('access-attestation').checked=false; updateAccessControls();});
-  byId('access-attestation').addEventListener('change',updateAccessControls);
-  byId('access-responsible').addEventListener('input',()=>{
-    if(byId('access-attestation').checked){byId('access-attestation').checked=false; setStatus('access-result','A pessoa/equipe informada mudou; confirme novamente a declaração para este item.','warn');}
-    updateAccessControls();
-  });
-  byId('confirm-accessibility').addEventListener('click',()=>{
-    const item=state.received.find(candidate=>candidate.serial===byId('access-item').value);
-    const responsible=byId('access-responsible').value.trim();
-    if(!item||!item.locationConfirmed||item.moving||!byId('access-attestation').checked||!responsible){setStatus('access-result','Selecione equipamento com posição confirmada, informe pessoa/equipe demonstrativa e marque a declaração física explícita. Nenhum candidato foi liberado.','warn');return;}
-    markOfficeReviewStale(); item.accessibilityConfirmed=true; item.blockers=[]; item.accessDeclaredBy=responsible;
-    byId('access-attestation').checked=false; byId('access-responsible').value='';
-    setStatus('access-result','Declaração humana fictícia registrada para '+item.serial+'. O escritório poderá mostrá-lo como candidato demonstrativo; isso não valida a realidade nem recomenda retirada.','ok'); render();
-  });
-  byId('confirm-location').addEventListener('click',()=>{
-    const serial=byId('location-item').value, address=byId('location-address').value, kind=byId('location-kind').value;
-    const item=state.received.find(candidate=>candidate.serial===serial);
-    if(!item||item.location||!state.mapAddresses.some(entry=>entry.label===address)){setStatus('location-result','Selecione equipamento sem endereço e uma posição cadastrada no catálogo demo.','warn');return;}
-    markOfficeReviewStale(); item.location=address; item.locationKind=kind; item.locationConfirmed=true;
-    setStatus('location-result','Posição '+(kind==='temporary'?'temporária':'permanente')+' confirmada pela pessoa somente nesta demo para '+serial+'. Nenhum mapa real foi atualizado.','ok');
-    render();
-  });
-  byId('move-item').addEventListener('change',()=>{byId('create-movement').disabled=!byId('move-item').value||!byId('planned-destination').value;});
-  byId('planned-destination').addEventListener('change',()=>{byId('create-movement').disabled=!byId('move-item').value||!byId('planned-destination').value;});
-  byId('create-movement').addEventListener('click',()=>{
-    const serial=byId('move-item').value, destination=byId('planned-destination').value, responsible=byId('move-responsible').value.trim();
-    const item=state.received.find(candidate=>candidate.serial===serial);
-    if(!item||item.locationKind!=='temporary'||item.moving||activeMovementFor(serial)){setStatus('movement-result','Selecione um equipamento com endereço temporário e sem tarefa aberta.','warn');return;}
-    if(!state.mapAddresses.some(entry=>entry.label===destination)||!responsible){setStatus('movement-result','Selecione um destino cadastrado no catálogo demo e informe responsável/equipe demonstrativo.','warn');return;}
-    markOfficeReviewStale(); state.movements.push({id:'movement-'+(state.movements.length+1),serial,responsible,plannedSource:item.location,observedSource:'',confirmedSource:'',sourceDiffers:false,plannedDestination:destination,observedDestination:'',confirmedDestination:'',withdrawalConfirmed:false,placementConfirmed:false,destinationKind:'permanent',complete:false,destinationDiffers:false});
-    byId('planned-destination').value=''; byId('move-responsible').value='';
-    setStatus('movement-result','Rascunho de movimentação demonstrativo criado. Posição atual permanece temporária até confirmações separadas de retirada e colocação.','warn'); render();
-  });
-  function confirmWithdrawal(id,observedSource){
-    const task=state.movements.find(m=>m.id===id), item=task&&state.received.find(i=>i.serial===task.serial);
-    if(!task||task.complete||task.withdrawalConfirmed||!item||item.location!==task.plannedSource||!task.observedSource||task.observedSource!==observedSource||!state.mapAddresses.some(entry=>entry.label===observedSource))return;
-    markOfficeReviewStale(); task.confirmedSource=observedSource; task.withdrawalConfirmed=true; task.sourceDiffers=observedSource!==task.plannedSource; item.moving=true;
-    byId('access-attestation').checked=false; byId('access-responsible').value=''; setStatus('access-result','A retirada começou; a declaração da posição anterior não pode autorizar acesso ao item em movimentação. Será necessária nova confirmação após a colocação.','warn');
-    if(task.sourceDiffers)addIssue('source_mismatch','A origem observada ('+observedSource+') difere da origem planejada ('+task.plannedSource+'). Ambas permanecem registradas para revisão; nenhuma posição é corrigida automaticamente.',task.serial);
-    setStatus('movement-result',task.sourceDiffers?'Retirada confirmada pela pessoa em origem diferente do plano; a divergência ficou pendente para revisão demo.':'Retirada confirmada pela pessoa na origem planejada, somente nesta sessão demo. O equipamento fica “em movimentação” até confirmação da colocação.','warn'); render();
-  }
-  function confirmPlacement(id,address,kind){
-    const task=state.movements.find(m=>m.id===id), item=task&&state.received.find(i=>i.serial===task.serial), destination=address;
-    if(!task||task.complete||!task.withdrawalConfirmed||!item||!task.observedDestination||task.observedDestination!==destination||!state.mapAddresses.some(entry=>entry.label===destination))return;
-    markOfficeReviewStale(); task.confirmedDestination=destination; task.placementConfirmed=true; task.destinationKind=kind;
-    task.destinationDiffers=destination!==task.plannedDestination;
-    task.complete=true; item.location=destination; item.locationKind=kind; item.locationConfirmed=true; item.moving=false;
-    item.accessibilityConfirmed=false; item.blockers=null; item.accessDeclaredBy='';
-    byId('access-attestation').checked=false; byId('access-responsible').value=''; setStatus('access-result','A posição mudou após MUC; a declaração anterior foi invalidada. Inspecione a posição atual e confirme novamente, se aplicável.','warn');
-    if(task.destinationDiffers){addIssue('destination_mismatch','A posição confirmada ('+destination+') difere do destino planejado ('+task.plannedDestination+'). A confirmação e a divergência continuam visíveis para revisão; a demonstração não corrige o plano.',task.serial);}
-    setStatus('movement-result',task.destinationDiffers?'Colocação confirmada na posição informada, diferente do plano. A divergência está visível para revisão demo.':'Retirada e colocação confirmadas nesta sessão demo. Posição ilustrativa atualizada; nada foi enviado nem persistido.','ok'); render();
-  }
-  for(const id of ['resupply-receiving-staging','resupply-dispatch-staging','resupply-document-quantity','resupply-counted-quantity','resupply-reviewer','resupply-review-note','resupply-planned-destination','resupply-observed-destination','resupply-destination-review'])byId(id).addEventListener('input',()=>{markOfficeReviewStale();state.resupply.putawayConfirmed=false;if(id==='resupply-receiving-staging'||id==='resupply-dispatch-staging'){state.resupply.stagingConfirmed=false;state.resupply.validated=false;}if(['resupply-document-quantity','resupply-counted-quantity','resupply-reviewer'].includes(id)){state.resupply.validated=false;byId('resupply-review-note').value='';}if(id==='resupply-review-note')state.resupply.validated=false;if(id==='resupply-planned-destination'||id==='resupply-observed-destination')byId('resupply-destination-review').value='';render();});
-  byId('resupply-confirm-arrival').addEventListener('click',()=>{if(state.resupply.arrivalConfirmed)return;markOfficeReviewStale();state.resupply.arrivalConfirmed=true;render();});
-  byId('resupply-confirm-staging').addEventListener('click',()=>{const v=resupplyValues();if(!state.resupply.arrivalConfirmed||!v.receiving||!v.dispatch||v.receiving===v.dispatch)return;markOfficeReviewStale();state.resupply.stagingConfirmed=true;render();});
-  byId('resupply-validate').addEventListener('click',()=>{const v=resupplyValues();if(!state.resupply.stagingConfirmed||v.document===null||v.counted===null||!v.reviewer||(v.document!==v.counted&&!v.note))return;markOfficeReviewStale();state.resupply.validated=true;render();});
-  byId('resupply-confirm-putaway').addEventListener('click',()=>{const v=resupplyValues();if(!state.resupply.validated||!v.planned||!v.observed||v.planned===v.receiving||v.observed===v.receiving||v.planned===v.dispatch||v.observed===v.dispatch||(v.observed!==v.planned&&!v.destinationReview))return;markOfficeReviewStale();state.resupply.putawayConfirmed=true;render();});
-  for(const stage of deliveryStages) byId(stage.id).addEventListener('input',updateDeliveryPreview);
-  byId('record-delivery-review').addEventListener('click',recordDeliveryReview);
-  function switchView(view){
-    const yard=view==='yard';
-    if(!yard&&coreFlowComplete())state.officeVisited=true;
-    byId('yard-view').hidden=!yard; byId('office-view').hidden=yard;
-    byId('yard-view').classList.toggle('active',yard); byId('office-view').classList.toggle('active',!yard);
-    byId('nav-yard').setAttribute('aria-pressed',String(yard)); byId('nav-office').setAttribute('aria-pressed',String(!yard));
-    (yard?byId('yard-heading'):byId('office-heading')).focus(); render();
-  }
-  byId('office-search').addEventListener('input',render);
-  byId('nav-yard').addEventListener('click',()=>switchView('yard'));
-  byId('nav-office').addEventListener('click',()=>switchView('office'));
-  byId('reset-demo').addEventListener('click',()=>{
-    state=freshState(); checkedSerial=''; byId('physical-serial').value=''; byId('office-search').value=''; byId('map-warehouse').value='GALPAO-DEMO-01'; byId('map-zone').value=''; byId('map-column').value=''; byId('map-pile').value=''; byId('map-position').value=''; byId('location-address').value=''; byId('planned-destination').value=''; byId('move-responsible').value=''; byId('access-item').value=''; byId('access-responsible').value=''; byId('access-attestation').checked=false; byId('confirm-receipt').disabled=true;
-    for(const stage of deliveryStages)byId(stage.id).value=stage.initial;
-    byId('resupply-receiving-staging').value='STAGING-RECEBIMENTO-SINT'; byId('resupply-dispatch-staging').value='STAGING-EXPEDICAO-SINT'; byId('resupply-document-quantity').value='5'; byId('resupply-counted-quantity').value='4'; byId('resupply-reviewer').value=''; byId('resupply-review-note').value=''; byId('resupply-planned-destination').value='ENDERECO-DEFINITIVO-SINT'; byId('resupply-observed-destination').value='ENDERECO-DEFINITIVO-SINT'; byId('resupply-destination-review').value='';
-    setStatus('serial-result','Dados demo reiniciados. Digite um serial sintético para começar.'); setStatus('map-result','Nenhum endereço demo cadastrado. Cadastre posições sintéticas para habilitar o fluxo.'); setStatus('location-result','A posição ainda não foi informada.'); setStatus('movement-result','Não há tarefa MUC demonstrativa.'); setStatus('access-result','Nenhuma declaração de acessibilidade registrada; sem confirmação humana não há candidato.'); setStatus('guided-scenario-result','O cenário é opcional; nenhum dado foi preparado automaticamente.'); render(); updateDeliveryPreview(); switchView('yard');
-  });
-  state=freshState(); render(); updateDeliveryPreview();
-})();
-</script>
-</body>
-</html>
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Almoxarifado — MVP funcional</title><style>body{margin:0;background:#09111f;color:#e8f0ff;font:14px system-ui}.skip-link{position:absolute;z-index:10;left:8px;top:-80px;padding:10px 14px;border:1px solid #55d4ec;border-radius:8px;background:#15243a;color:#e8f0ff}.skip-link:focus-visible{top:8px}#main-content{scroll-margin-top:16px}#main-content:focus{outline:3px solid var(--focus);outline-offset:4px}header{padding:20px 5%;border-bottom:1px solid #263957;display:flex;justify-content:space-between;align-items:center}h1{margin:0;font-size:22px}.muted{color:#91a4c3}.wrap{max-width:1250px;margin:auto;padding:24px 5%}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.tabs button,.btn{background:#15243a;color:#dce9ff;border:1px solid #2a4164;border-radius:8px;padding:10px 14px;cursor:pointer}.tabs button.active,.primary{background:#168fc1;border-color:#55d4ec;color:#fff}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.card{background:#111d30;border:1px solid #263957;border-radius:13px;padding:17px}.n{font-size:28px;font-weight:800;margin:8px 0}.red{color:#ff7184}.yellow{color:#ffcb5a}.green{color:#5bdd91}.blue{color:#62c6ff}.panel{margin-top:16px;background:#111d30;border:1px solid #263957;border-radius:13px;padding:18px}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid #233652}th{font-size:11px;color:#829bc0;text-transform:uppercase}td{color:#cedbf0}.pill{padding:5px 8px;border-radius:20px;font-size:11px;font-weight:bold}.p-red{background:#ff718420;color:#ff7184}.p-y{background:#ffcb5a20;color:#ffcb5a}.p-g{background:#5bdd9120;color:#5bdd91}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}select,input{background:#0b1729;color:#dce9ff;border:1px solid #2a4164;border-radius:7px;padding:9px}.hidden{display:none}.notice{padding:12px;background:#132842;border-left:3px solid #55b8ff;margin-bottom:14px;line-height:1.5}.drop{border:1px dashed #46729c;padding:18px;text-align:center;border-radius:9px;color:#a9bdd9;margin-top:10px}.right{float:right}@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}table{font-size:12px}}@media(max-width:500px){.grid{grid-template-columns:1fr 1fr}.wrap{padding:18px 3%}}
+
+/* Base responsiva desktop-first: desktop operacional, tablet/touch e telas grandes. */
+*{box-sizing:border-box}
+:root{color-scheme:dark;--surface:#111d30;--line:#263957;--focus:#8fe8ff}
+body{font-size:15px;min-width:320px}
+header{padding:18px clamp(20px,3vw,56px);gap:18px}
+.wrap{width:100%;max-width:1720px;margin:0 auto;padding:24px clamp(20px,3vw,56px)}
+h1{font-size:clamp(22px,1.55vw,30px)}
+.tabs{overflow-x:auto;flex-wrap:nowrap;padding:2px 2px 10px;scrollbar-width:thin;overscroll-behavior-inline:contain}
+.tabs button{flex:0 0 auto;min-height:44px;white-space:nowrap}
+.btn,button,select,input{font:inherit}
+.btn,.tabs button{min-height:44px}
+select,input{min-height:44px;max-width:100%}
+.filters{align-items:center}
+.panel,.card{min-width:0}
+.table-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin}.table-scroll table{width:max-content;min-width:100%;white-space:nowrap}.detail-link{display:inline-flex;align-items:center;max-width:100%;min-height:44px;padding:0 2px;background:transparent;border:0;color:#62c6ff;font:inherit;font-weight:700;text-align:left;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}.detail-link:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+th,td{padding:12px 10px}
+th{position:sticky;top:0;background:#111d30}
+button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:3px}#detailbox h2[tabindex="-1"]:focus{outline:3px solid var(--focus);outline-offset:4px;border-radius:3px}
+@media(max-width:1000px){
+ .wrap{padding:20px 22px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ header{padding-inline:22px}
+}
+@media(max-width:640px){
+ body{font-size:15px}
+ header{align-items:flex-start;flex-direction:column;padding:16px}
+ header .btn{align-self:stretch}
+ .wrap{padding:16px 12px}
+ .tabs{margin:0 -2px 14px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .card{padding:13px}
+ .panel{padding:14px;margin-top:12px}
+ .filters{align-items:stretch;flex-direction:column}
+ .filters>*{width:100%}
+ .filters label.select{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+ .filters input[type=file]{width:100%;font-size:13px}
+ .filters button,.filters select,.filters input:not([type=file]){width:100%}
+ .n{font-size:24px}
+ th,td{padding:10px 8px}
+}
+/* Telas grandes/TV: leitura a distância e controles com alvos maiores. */
+@media(min-width:1600px){
+ body{font-size:18px}
+ header{padding-block:28px}
+ .wrap{max-width:1960px;padding:36px 64px}
+ .grid{gap:20px}
+ .card,.panel{padding:24px;border-radius:16px}
+ .panel{margin-top:22px}
+ .n{font-size:36px}
+ .btn,.tabs button,select,input{min-height:54px;padding:14px 18px}
+ .detail-link{min-height:54px;padding:0 2px}
+ th,td{padding:16px 14px}
+ th{font-size:13px}
+ .pill{font-size:13px;padding:7px 11px}
+}
+@media (hover:none) and (pointer:coarse) and (max-width:1599px){button,select,input{min-height:48px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media(forced-colors:active){.skip-link{color:LinkText;background:Canvas;border:2px solid CanvasText}.tabs button,.btn,.primary,select,input{forced-color-adjust:auto;color:ButtonText;background:ButtonFace;border-color:ButtonText}.detail-link{color:LinkText}.pill{border:1px solid currentColor}.table-scroll{border:1px solid CanvasText}button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid Highlight;outline-offset:3px}#detailbox h2[tabindex="-1"]:focus{outline-color:Highlight}}
+
+/* Atalhos por área e navegação contextual dentro de cada módulo. */
+.module-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:16px}.module-card{display:flex;min-height:174px;flex-direction:column;align-items:flex-start;gap:9px;padding:18px;border:1px solid #2a4164;border-radius:14px;background:linear-gradient(155deg,#14243a,#101b2c);color:#e8f0ff;text-align:left;cursor:pointer;transition:transform .16s ease,border-color .16s ease,background .16s ease}.module-card:hover{transform:translateY(-2px);border-color:#55d4ec;background:#172b43}.module-card:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.module-card strong{font-size:17px}.module-card>span:not(.module-icon){color:#a9bdd9;line-height:1.45}.module-card .module-action{margin-top:auto;color:#62c6ff!important;font-weight:700}.module-icon{display:grid;width:34px;height:34px;place-items:center;border-radius:10px;background:#168fc126;color:#62c6ff;font-size:21px}.sub-tabs{margin:18px 0;padding-bottom:7px;border-bottom:1px solid #263957}.sub-tabs button.active{background:#176a8b;border-color:#55d4ec}.subpage>.panel{margin-top:14px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.form-grid label{display:flex;flex-direction:column;gap:6px;color:#b8c8df}.form-grid input{width:100%;box-sizing:border-box}.form-wide{grid-column:1/-1}.stack-list{display:grid;gap:10px;margin-top:14px}.stack-item{padding:13px;border:1px solid #2a4164;border-radius:10px;background:#0d192b}.stack-item .muted{display:block;margin-top:5px}.action-row{display:flex;flex-wrap:wrap;gap:8px}.workflow-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.workflow-grid .card{min-height:150px}.table-scroll input[type=number]{width:100px;min-height:38px}.subpage[hidden],.hidden{display:none!important}
+@media(max-width:640px){.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.module-card{min-height:160px;padding:14px}.form-grid{grid-template-columns:1fr}.form-wide{grid-column:auto}.sub-tabs{margin-left:-2px;margin-right:-2px}.workflow-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:390px){.module-grid,.workflow-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.module-card{transition:none}.module-card:hover{transform:none}}
+</style><a class="skip-link" href="#main-content">Pular para o conteúdo principal</a><header><div><div class="muted">PLATAFORMA DE ALMOXARIFADO</div><h1>Visão operacional</h1></div><button class="btn" id="download">Baixar esta aplicação</button></header><main class="wrap" id="main-content" tabindex="-1"><div class="tabs" role="group" aria-label="Navegação principal"><button class="active" data-tab="dash" aria-controls="dash" aria-pressed="true">Visão geral</button><button data-tab="estoque" aria-controls="estoque" aria-pressed="false">Estoque</button><button data-tab="import" aria-controls="import" aria-pressed="false">Importação SAP</button><button data-tab="alerts" aria-controls="alerts" aria-pressed="false">Central de alertas <span class="badge">!</span></button><button data-tab="req" aria-controls="req" aria-pressed="false">Requisições</button><button data-tab="inventory" aria-controls="inventory" aria-pressed="false">Inventário</button></div><section id="dash"><div class="grid"><div class="card"><span class="muted">Itens críticos</span><div class="n red" id="crit">2</div><span class="red">cobertura abaixo do ciclo</span></div><div class="card"><span class="muted">Rupturas projetadas</span><div class="n yellow" id="rupt">1</div><span class="yellow">sem trânsito elegível</span></div><div class="card"><span class="muted">Sem giro</span><div class="n blue" id="nogiro">1</div><span class="blue">avaliar remanejamento</span></div><div class="card"><span class="muted">Dados SAP</span><div class="n green" style="font-size:22px">Demo</div><span class="green">MB51 • MB52 • MB5T</span></div></div><div class="panel"><h2>Áreas do aplicativo</h2><p class="muted">Acesse cada área pelo card. Dentro de Requisições e Inventário, use as abas para mudar de tarefa.</p><div class="module-grid" aria-label="Atalhos para as áreas do aplicativo"><button class="module-card" type="button" data-open-tab="estoque"><span class="module-icon" aria-hidden="true">▤</span><strong>Estoque</strong><span>Consultar saldos, cobertura e materiais por polo.</span><span class="module-action">Abrir área →</span></button><button class="module-card" type="button" data-open-tab="req"><span class="module-icon" aria-hidden="true">⇄</span><strong>Requisições</strong><span>Organizar solicitações por equipe, separação e entrega.</span><span class="module-action">Abrir área →</span></button><button class="module-card" type="button" data-open-tab="inventory"><span class="module-icon" aria-hidden="true">▦</span><strong>Inventário</strong><span>Contar por família, registrar contagem avulsa e manter catálogo demo.</span><span class="module-action">Abrir área →</span></button><button class="module-card" type="button" data-open-tab="alerts"><span class="module-icon" aria-hidden="true">⚑</span><strong>Alertas</strong><span>Revisar itens críticos, sem giro e providências locais.</span><span class="module-action">Abrir área →</span></button><button class="module-card" type="button" data-open-tab="import"><span class="module-icon" aria-hidden="true">⇧</span><strong>Importação SAP</strong><span>Explorar o protótipo de leitura de arquivos sintéticos.</span><span class="module-action">Abrir área →</span></button></div></div><div class="panel"><h2>Materiais prioritários</h2><div class="notice">Os dados abaixo são demonstrativos. Use <b>Importação SAP</b> para carregar um CSV de MB52, MB51 ou MB5T e recalcular a visão.</div><div class="table-scroll" role="region" aria-label="Tabela de materiais prioritários, rolável horizontalmente" tabindex="0"><table><thead><tr><th>Material</th><th>Polo</th><th>Disponível</th><th>Giro/dia</th><th>Cobertura atual</th><th>Projeção (MB5T pendente)</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div></div></section><section id="inventory" class="hidden" aria-labelledby="inventory-heading"><div class="panel"><h2 id="inventory-heading" tabindex="-1">Inventário</h2><div class="notice"><b>Demonstração inteiramente fictícia.</b> Contagens e edições são temporárias nesta aba e desaparecem ao recarregar. Não consulta SAP nem representa saldo físico real. QR/código de barras e câmera ainda não estão ativos.</div><div class="tabs sub-tabs" role="group" aria-label="Seções do inventário"><button class="active" type="button" data-subtab="inventory-family" aria-controls="inventory-family" aria-pressed="true">Por família</button><button type="button" data-subtab="inventory-quick" aria-controls="inventory-quick" aria-pressed="false">Contagem avulsa</button><button type="button" data-subtab="inventory-catalog" aria-controls="inventory-catalog" aria-pressed="false">Cadastro de materiais</button></div><section id="inventory-family" class="subpage"><div class="panel"><h3>Contagem por família</h3><p class="muted">Agrupe materiais por família configurada e registre a contagem observada. Referência e contagem permanecem separadas; divergência não ajusta estoque.</p><div class="filters"><label>Família <select id="family-filter" aria-label="Filtrar inventário por família"><option value="">Todas</option></select></label><span class="muted" id="family-count-status" role="status" aria-live="polite">Contagens desta sessão</span></div><div class="table-scroll" role="region" aria-label="Materiais agrupados por família, rolável horizontalmente" tabindex="0"><table><thead><tr><th>Família</th><th>Código demo</th><th>Material</th><th>Unidade</th><th>Referência fictícia</th><th>Contagem observada</th><th>Ação</th></tr></thead><tbody id="family-rows"></tbody></table></div></div><div class="panel"><h3>Outros estilos de inventário</h3><div class="grid"><div class="card"><strong>Materiais a granel</strong><p class="muted">Por quantidade e unidade de medida.</p></div><div class="card"><strong>Postes em pilha</strong><p class="muted">Por pilha configurada, sem presumir capacidade ou altura segura.</p></div><div class="card"><strong>Equipamentos serializados</strong><p class="muted">Um registro por número de série, com posição confirmada por pessoa.</p></div></div></div></section><section id="inventory-quick" class="subpage hidden"><div class="panel"><h3>Contagem avulsa</h3><p class="muted">Registre uma observação rápida para um item cadastrado ou identificador informado. Isso não altera o catálogo nem qualquer saldo SAP.</p><form id="quick-count-form" class="form-grid"><label>Código ou identificador <input id="quick-code" required maxlength="60" placeholder="Ex.: MAT-DEMO-001"></label><label>Descrição observada <input id="quick-name" required maxlength="120" placeholder="Nome do item"></label><label>Quantidade contada <input id="quick-quantity" required type="number" min="0" step="any" inputmode="decimal"></label><label>Unidade <input id="quick-unit" required maxlength="20" placeholder="un, rolo, caixa…"></label><label class="form-wide">Nota de conferência (opcional) <input id="quick-note" maxlength="160" placeholder="Somente observação sintética"></label><div class="form-wide"><button class="btn primary" type="submit">Registrar contagem nesta sessão</button></div></form><p id="quick-count-status" class="notice" role="status" aria-live="polite">Nenhuma contagem avulsa registrada.</p><div id="quick-count-list" class="stack-list"></div></div></section><section id="inventory-catalog" class="subpage hidden"><div class="panel"><h3>Cadastro demonstrativo de materiais</h3><p class="muted">Cadastre, renomeie ou remova itens fictícios para explorar a organização por família. Alterações ficam só nesta sessão e não cadastram materiais no SAP.</p><form id="catalog-form" class="form-grid"><label>Código demo <input id="catalog-code" required maxlength="40" placeholder="Ex.: MAT-DEMO-004"></label><label>Descrição <input id="catalog-name" required maxlength="120" placeholder="Nome do material"></label><label>Família <input id="catalog-family" required maxlength="60" placeholder="Ex.: Condutores"></label><label>Unidade <input id="catalog-unit" required maxlength="20" placeholder="un, m, rolo…"></label><div class="form-wide"><button class="btn primary" id="catalog-submit" type="submit">Adicionar item demonstrativo</button><button class="btn hidden" id="catalog-cancel-edit" type="button">Cancelar edição</button></div></form><p id="catalog-status" class="muted" role="status" aria-live="polite">Catálogo fictício em memória desta aba.</p><div class="table-scroll" role="region" aria-label="Catálogo de materiais de demonstração, rolável horizontalmente" tabindex="0"><table><thead><tr><th>Código demo</th><th>Descrição</th><th>Família</th><th>Unidade</th><th>Ações</th></tr></thead><tbody id="catalog-rows"></tbody></table></div></div><div class="panel"><h3>Ideias para a versão móvel — ainda não implementadas</h3><ul><li><b>Câmera para código/QR:</b> pedir permissão só ao iniciar a leitura, mostrar o código reconhecido e exigir confirmação humana, com busca manual como alternativa.</li><li><b>Cadastro por foto:</b> usar a imagem para apoiar rascunho de descrição/etiqueta; a pessoa confirma identidade e campos antes de salvar.</li><li><b>Levantamento visual do galpão:</b> foto ou câmera podem ajudar a desenhar um rascunho, mas escala exige referência dimensional conhecida e conferida. Geometria, acessibilidade, capacidade e segurança precisam de validação operacional; não serão inferidas pela imagem.</li></ul></div></section></div></section><section id="alerts" class="hidden"><div class="panel"><h2>Central de alertas</h2><div class="notice">Monitoramento consolidado de ruptura, trânsito, estoque zerado, materiais sem giro e oportunidades de remanejamento.</div><div class="filters"><select id="alertFilter" aria-label="Filtrar alertas por status"><option value="">Todos os alertas</option><option value="CRÍTICO">Críticos</option><option value="SEM GIRO">Sem giro</option><option value="ZERADO">Zerados</option><option value="INUTILIZADO">Inutilizados</option></select><button class="btn" id="refreshAlerts">Atualizar central</button></div><div id="alertList"></div></div></section><section id="estoque" class="hidden"><div class="panel"><h2>Estoque por polo</h2><div class="filters"><select id="fstatus" aria-label="Filtrar estoque por status"><option value="">Todos os status</option><option>CRÍTICO</option><option>RESSUPRIR</option><option>SEM GIRO</option><option>ADEQUADO</option></select><input id="search" aria-label="Buscar por código, material ou polo" placeholder="Buscar material ou polo"></div><div class="table-scroll" role="region" aria-label="Tabela de estoque por polo, rolável horizontalmente" tabindex="0"><table><thead><tr><th>Código</th><th>Material</th><th>Polo</th><th>Saldo</th><th>Reserva</th><th>Cobertura atual</th><th>Projeção (MB5T pendente)</th><th>Status</th></tr></thead><tbody id="allrows"></tbody></table></div></div></section><section id="import" class="hidden"><div class="panel"><h2>Importação integrada SAP</h2><div class="notice">Protótipo em validação: não carregue arquivos SAP reais; campos vindos do CSV ainda não têm tratamento de segurança completo ao serem exibidos. Para demonstração, use arquivos sintéticos. <b>MB52</b> calcula saldo e <b>MB51</b> calcula saídas efetivas; <b>MB5T</b> só é exibido como trânsito bruto agrupado por material: destino/escopo não são validados e o trânsito não entra na cobertura projetada. Nada é enviado nem gravado em servidor nesta versão. Os resultados e providências ficam somente na memória desta aba e serão perdidos se a página for recarregada ou fechada.</div><div class="filters"><label class="select">MB52 — saldos<br><input type="file" id="f52" accept=".csv,.txt"></label><label class="select">MB51 — movimentos<br><input type="file" id="f51" accept=".csv,.txt"></label><label class="select">MB5T — trânsito<br><input type="file" id="f5t" accept=".csv,.txt"></label></div><div class="filters"><label class="select">Ciclo crítico <input id="cycle" type="number" value="15" min="1" style="width:60px"> dias</label><label class="select">Adequado acima de <input id="adequate" type="number" value="30" min="1" style="width:60px"> dias</label><button class="btn primary" id="process">Processar arquivos</button><button class="btn" id="sample">Carregar exemplo integrado</button></div><p id="result" class="muted" role="status" aria-live="polite" aria-atomic="true"></p></div></section><section id="detail" class="hidden"><div class="panel"><button class="btn" id="backToStock" type="button">← Voltar ao estoque</button><div id="detailbox" style="margin-top:16px"></div></div></section><section id="req" class="hidden" aria-labelledby="req-heading"><div class="panel"><h2 id="req-heading" tabindex="-1">Requisições</h2><div class="notice"><b>Área de navegação demonstrativa.</b> A interface abaixo organiza os setores do fluxo, mas criação/aprovação de requisições, autenticação, reserva, baixa SAP, separação e entrega ainda não são operações conectadas. Não use dados reais.</div><div class="tabs sub-tabs" role="group" aria-label="Seções de requisições"><button class="active" type="button" data-subtab="req-overview" aria-controls="req-overview" aria-pressed="true">Resumo</button><button type="button" data-subtab="req-teams" aria-controls="req-teams" aria-pressed="false">Por equipe</button><button type="button" data-subtab="req-fulfillment" aria-controls="req-fulfillment" aria-pressed="false">Separação e entrega</button><button type="button" data-subtab="req-review" aria-controls="req-review" aria-pressed="false">Pendências e revisão</button></div><section id="req-overview" class="subpage"><div class="grid"><div class="card"><span class="muted">Solicitações</span><div class="n blue">Demo</div><span>fila ainda não conectada</span></div><div class="card"><span class="muted">Prioridade</span><div class="n yellow">Ordem</div><span>preservar a ordem recebida</span></div><div class="card"><span class="muted">Entrega real</span><div class="n red">Pendente</div><span>sem confirmação operacional</span></div></div><div class="panel"><h3>Como organizar o trabalho</h3><p>Use as abas para separar visão geral, solicitações por equipe, expedição e revisão. A sequência respeita prioridade informada e mantém solicitada, reservada, baixada, separada e entregue como valores distintos.</p><button class="btn" type="button" data-open-subtab="req-teams">Ver organização por equipe →</button></div><div class="notice">Próximo marco de produto: ligar esta navegação a uma demo sintética interativa, começando pela fila priorizada e atribuição de tarefa, sem simular integração SAP ou identidade real.</div></section><section id="req-teams" class="subpage hidden"><div class="panel"><h3>Solicitações por equipe</h3><p class="muted">Estrutura prevista: filtro por equipe/status, ordem de prioridade preservada e materiais agrupados sem perder vínculo com a linha e a reserva de origem.</p><div class="table-scroll" role="region" aria-label="Exemplo estrutural de requisições por equipe, rolável horizontalmente" tabindex="0"><table><thead><tr><th>Ordem</th><th>Equipe demo</th><th>Material demo</th><th>Solicitada</th><th>Reserva de origem</th><th>Estado da interface</th></tr></thead><tbody><tr><td>1</td><td>EQUIPE-DEMO-A</td><td>MAT-DEMO-01</td><td>—</td><td>não informada</td><td>estrutura ilustrativa; sem transação</td></tr><tr><td>2</td><td>EQUIPE-DEMO-B</td><td>MAT-DEMO-01</td><td>—</td><td>não informada</td><td>estrutura ilustrativa; sem transação</td></tr></tbody></table></div><div class="notice">Não inventar a reserva quando ausente. Se a disponibilidade for insuficiente, priorização segue a ordem das solicitações; pendências não atribuem culpa.</div></div></section><section id="req-fulfillment" class="subpage hidden"><div class="panel"><h3>Separação e entrega</h3><div class="workflow-grid"><article class="card"><b>1 · Atribuição</b><p class="muted">Pessoa/equipe responsável pela tarefa — requer identidade e aceite reais.</p><span class="pill p-y">Planejado</span></article><article class="card"><b>2 · Separação</b><p class="muted">Quantidades separadas por linha e origem — sem QR ativo.</p><span class="pill p-y">Planejado</span></article><article class="card"><b>3 · Entrega</b><p class="muted">Registrar o que foi entregue de fato e a quem.</p><span class="pill p-y">Planejado</span></article><article class="card"><b>4 · Diferenças</b><p class="muted">Gerar revisão humana; nunca estornar ou entregar de novo automaticamente.</p><span class="pill p-y">Regra documentada</span></article></div><p class="notice">QR identifica a requisição; não autentica a pessoa nem prova posse. Nada nesta tela registra movimentação física ou lançamento SAP.</p></div></section><section id="req-review" class="subpage hidden"><div class="panel"><h3>Pendências e revisão</h3><p>Futuro painel de escritório para comparar solicitado, reservado, baixa SAP informada, separado, entregue e retorno físico.</p><ul><li>Diferenças ficam pendentes de revisão humana, com origem rastreável.</li><li>Devolução física, inspeção, liberação de estoque e regularização SAP são etapas separadas.</li><li>Vínculos desconhecidos ou parciais continuam explícitos; o sistema não escolhe uma reserva por suposição.</li><li>O ledger Python é scaffolding local e ainda não está ligado a esta tela.</li></ul><button class="btn" type="button" data-open-tab="inventory">Ir para Inventário →</button></div></section></div></section></main><script>
+const data=[{c:'101100031',m:'Religador 1F eletrônico 15 kV',p:'Castanhal',q:1,r:0,g:.09,s:'CRÍTICO'},{c:'122300007',m:'Cabo 3plex CAL 35+35 mm²',p:'Castanhal',q:1439,r:0,g:96,s:'RESSUPRIR'},{c:'133000028',m:'Poste concreto 11 m',p:'Marabá',q:26,r:0,g:0,s:'SEM GIRO'},{c:'102100024',m:'Trafo 15 kVA',p:'Belém',q:14,r:2,g:.38,s:'ADEQUADO'}];
+const inventoryCatalog=[{code:'MAT-DEMO-001',name:'Cabo multiplexado fictício',family:'Condutores',unit:'m',reference:120},{code:'MAT-DEMO-002',name:'Conector perfurante fictício',family:'Conexões',unit:'un',reference:24},{code:'MAT-DEMO-003',name:'Isolador sintético de demonstração',family:'Isolação',unit:'un',reference:18}];const inventoryCounts=Object.create(null);const quickCounts=[];let editingCatalogCode=null;
+function escHtml(value){return String(value==null?'':value).replace(/[&<>"]/g,c=>c==='&'?'&amp;':c==='<'?'&lt;':c==='>'?'&gt;':'&quot;').replace(/'/g,'&#39;')}function pill(s){return `<span class="pill ${s==='CRÍTICO'?'p-red':s==='ADEQUADO'?'p-g':'p-y'}">${escHtml(s)}</span>`}function detailButton(x,label){return `<button type="button" class="detail-link" data-detail="${escHtml(x.c)}" aria-label="Abrir detalhes do material ${escHtml(x.c)} — ${escHtml(x.m)}">${escHtml(label)}</button>`}function render(){let html=data.map(x=>`<tr data-detail="${escHtml(x.c)}" style="cursor:pointer"><td>${detailButton(x,x.c)}</td><td><b>${escHtml(x.m)}</b></td><td>${escHtml(x.p)}</td><td>${escHtml(x.q)}</td><td>${escHtml(x.r)}</td><td>${x.g?escHtml(Math.round(x.q/x.g))+' dias':'—'}</td><td>${x.future&&x.transitEligible?escHtml(Math.round(x.future))+' dias':'—'}</td><td>${pill(x.s)}</td></tr>`).join('');allrows.innerHTML=html;rows.innerHTML=data.slice(0,4).map(x=>`<tr data-detail="${escHtml(x.c)}" style="cursor:pointer"><td>${detailButton(x,x.m)}<small class="muted" style="display:block">${escHtml(x.c)}</small></td><td>${escHtml(x.p)}</td><td>${escHtml(x.q)}</td><td>${escHtml(x.g||'—')}</td><td>${x.g?escHtml(Math.round(x.q/x.g))+' dias':'—'}</td><td>${x.future&&x.transitEligible?escHtml(Math.round(x.future))+' dias':'—'}</td><td>${pill(x.s)}</td></tr>`).join('')}render();
+function openMainTab(tab){const target=document.getElementById(tab);if(!target)return;document.querySelectorAll('.tabs button[data-tab]').forEach(x=>{const selected=x.dataset.tab===tab;x.classList.toggle('active',selected);x.setAttribute('aria-pressed',String(selected))});document.querySelectorAll('main>section').forEach(x=>x.classList.add('hidden'));target.classList.remove('hidden');target.querySelector('h2')?.focus({preventScroll:true});target.scrollIntoView({behavior:'smooth',block:'start'})}document.querySelectorAll('.tabs button[data-tab]').forEach(b=>b.addEventListener('click',()=>openMainTab(b.dataset.tab)));function openSubtab(tab){const target=document.getElementById(tab);if(!target)return;const section=target.closest('section[id="req"],section[id="inventory"]');if(!section)return;section.querySelectorAll('.sub-tabs button[data-subtab]').forEach(b=>{const selected=b.dataset.subtab===tab;b.classList.toggle('active',selected);b.setAttribute('aria-pressed',String(selected))});section.querySelectorAll('.subpage').forEach(page=>page.classList.toggle('hidden',page.id!==tab));target.querySelector('h3')?.focus({preventScroll:true});target.scrollIntoView({behavior:'smooth',block:'start'})}document.querySelectorAll('.sub-tabs button[data-subtab]').forEach(b=>b.addEventListener('click',()=>openSubtab(b.dataset.subtab)));document.addEventListener('click',e=>{const el=e.target instanceof Element?e.target:null;if(!el)return;const main=el.closest('[data-open-tab]');if(main){openMainTab(main.dataset.openTab);return}const sub=el.closest('[data-open-subtab]');if(sub){openSubtab(sub.dataset.openSubtab)}});
+let detailOpener=null,detailScrollRegion=null;function showDetail(code,trigger){let x=data.find(v=>String(v.c)===String(code));if(!x)return;detailOpener=trigger instanceof Element?(trigger.closest('tr')?.querySelector('button[data-detail]')||null):null;detailScrollRegion=trigger instanceof Element?trigger.closest('.table-scroll'):null;document.querySelectorAll('main>section').forEach(z=>z.classList.add('hidden'));document.getElementById('detail').classList.remove('hidden');document.getElementById('detailbox').innerHTML=`<div class="muted">DETALHE DO MATERIAL</div><h2 tabindex="-1">${escHtml(x.m)}</h2><p class="muted">Código SAP: ${escHtml(x.c)} • Polo: ${escHtml(x.p)}</p><div class="grid"><div class="card"><span class="muted">Saldo disponível</span><div class="n">${escHtml(x.q)}</div></div><div class="card"><span class="muted">Saída efetiva — 6 meses</span><div class="n blue">${escHtml(Math.round(x.out*100)/100)}</div></div><div class="card"><span class="muted">Cobertura atual</span><div class="n ${x.cover<15?'red':'green'}">${x.g?escHtml(Math.round(x.cover))+' dias':'—'}</div></div><div class="card"><span class="muted">Projeção sem MB5T validado</span><div class="n yellow">${x.transitEligible?escHtml(Math.round(x.future))+' dias':'—'}</div></div></div><div class="notice" style="margin-top:16px"><b>Status: ${escHtml(x.s)}</b><br>Fonte do saldo: MB52 • Fonte do giro: MB51 • Fonte do trânsito: MB5T<br>Trânsito bruto MB5T agregado por material: ${escHtml(x.transit||0)} • considerado na cobertura: ${escHtml(x.transitEligible||0)} (destino/escopo não validados)<br>Esta explicação será ampliada com as datas e filtros das cargas no backend.</div><h3>Memória do cálculo</h3><div class="notice">Período 0–2 meses: ${escHtml(x.p3||0)} unidades<br>Período 2–4 meses: ${escHtml(x.p2||0)} unidades<br>Período 4–6 meses: ${escHtml(x.p1||0)} unidades<br>Média diária usada: ${escHtml(x.g?Math.round(x.g*100)/100:0)} unidades/dia<br>Cobertura atual: ${x.g?escHtml(Math.round(x.cover))+' dias':'sem consumo calculável'}<br>Política aplicada: crítico abaixo de ${escHtml(cycle.value||15)} dias; adequado acima de ${escHtml(adequate.value||30)} dias.</div><h3>Linha do tempo</h3><table><thead><tr><th>Data</th><th>Evento</th><th>Quantidade</th><th>Documento</th></tr></thead><tbody>${(x.events||[]).slice(0,30).map(e=>`<tr><td>${escHtml(e.data||'—')}</td><td>${escHtml(e.tipo)}</td><td>${escHtml(e.quantidade||0)}</td><td>${escHtml(e.documento||'—')}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">Nenhum evento detalhado carregado.</td></tr>'}</tbody></table>`;document.querySelector('#detailbox h2')?.focus()}function backToStock(){document.querySelectorAll('main>section').forEach(z=>z.classList.add('hidden'));document.getElementById('estoque').classList.remove('hidden');document.querySelectorAll('.tabs button[data-tab]').forEach(x=>{const selected=x.dataset.tab==='estoque';x.classList.toggle('active',selected);x.setAttribute('aria-pressed',String(selected))});const opener=detailOpener,region=detailScrollRegion;detailOpener=null;detailScrollRegion=null;if(opener?.isConnected){opener.focus();return}const fallback=region?.isConnected?region:document.querySelector('#estoque .table-scroll');fallback?.focus()}function renderInventory(){const familyFilter=document.getElementById('family-filter');if(!familyFilter)return;const chosen=familyFilter.value;const families=[...new Set(inventoryCatalog.map(x=>x.family))].sort((a,b)=>a.localeCompare(b,'pt-BR'));familyFilter.innerHTML='<option value="">Todas</option>'+families.map(x=>`<option value="${escHtml(x)}">${escHtml(x)}</option>`).join('');familyFilter.value=families.includes(chosen)?chosen:'';const rows=inventoryCatalog.filter(x=>!familyFilter.value||x.family===familyFilter.value);document.getElementById('family-rows').innerHTML=rows.map(x=>{const counted=Object.prototype.hasOwnProperty.call(inventoryCounts,x.code);return `<tr><td>${escHtml(x.family)}</td><td>${escHtml(x.code)}</td><td>${escHtml(x.name)}</td><td>${escHtml(x.unit)}</td><td>${x.reference===null?'Não informada':escHtml(x.reference)+' '+escHtml(x.unit)+' (demo)'}</td><td>${counted?`<strong>${escHtml(inventoryCounts[x.code])} ${escHtml(x.unit)}</strong>`:'<span class="muted">Aguardando contagem</span>'}</td><td>${counted?'<span class="pill p-g">Registrada nesta sessão</span>':`<input type="number" min="0" step="any" inputmode="decimal" data-count-input="${escHtml(x.code)}" aria-label="Contagem observada para ${escHtml(x.code)}"><button class="btn" type="button" data-inventory-action="count" data-code="${escHtml(x.code)}">Registrar</button>`}</td></tr>`}).join('')||'<tr><td colspan="7" class="muted">Nenhum material para esta família.</td></tr>';document.getElementById('family-count-status').textContent=`${rows.length} material(is) fictício(s) • ${Object.keys(inventoryCounts).length} contagem(ns) registrada(s) nesta sessão`;document.getElementById('catalog-rows').innerHTML=inventoryCatalog.map(x=>`<tr><td>${escHtml(x.code)}</td><td>${escHtml(x.name)}</td><td>${escHtml(x.family)}</td><td>${escHtml(x.unit)}</td><td><div class="action-row"><button class="btn" type="button" data-inventory-action="edit" data-code="${escHtml(x.code)}">Renomear/editar</button><button class="btn" type="button" data-inventory-action="remove" data-code="${escHtml(x.code)}">Remover</button></div></td></tr>`).join('')||'<tr><td colspan="5" class="muted">Catálogo vazio nesta sessão.</td></tr>';document.getElementById('quick-count-list').innerHTML=quickCounts.map(x=>`<article class="stack-item"><b>${escHtml(x.code)} · ${escHtml(x.name)}</b><span class="muted">Contagem observada: ${escHtml(x.quantity)} ${escHtml(x.unit)}${x.note?' · Nota: '+escHtml(x.note):''}</span></article>`).join('')||''}function setCatalogEdit(item){editingCatalogCode=item.code;document.getElementById('catalog-code').value=item.code;document.getElementById('catalog-code').disabled=true;document.getElementById('catalog-name').value=item.name;document.getElementById('catalog-family').value=item.family;document.getElementById('catalog-unit').value=item.unit;document.getElementById('catalog-submit').textContent='Salvar edição nesta sessão';document.getElementById('catalog-cancel-edit').classList.remove('hidden');document.getElementById('catalog-status').textContent=`Editando ${item.code}; o código permanece fixo para preservar as contagens da sessão.`;document.getElementById('catalog-name').focus()}function cancelCatalogEdit(){editingCatalogCode=null;const form=document.getElementById('catalog-form');form.reset();document.getElementById('catalog-code').disabled=false;document.getElementById('catalog-submit').textContent='Adicionar item demonstrativo';document.getElementById('catalog-cancel-edit').classList.add('hidden');document.getElementById('catalog-status').textContent='Catálogo fictício em memória desta aba.'}document.getElementById('family-filter').addEventListener('change',renderInventory);document.getElementById('catalog-form').addEventListener('submit',e=>{e.preventDefault();const code=document.getElementById('catalog-code').value.trim(),name=document.getElementById('catalog-name').value.trim(),family=document.getElementById('catalog-family').value.trim(),unit=document.getElementById('catalog-unit').value.trim();if(!code||!name||!family||!unit)return;const normalized=code.toLocaleUpperCase('pt-BR');if(editingCatalogCode){const item=inventoryCatalog.find(x=>x.code===editingCatalogCode);if(!item)return;if((Object.prototype.hasOwnProperty.call(inventoryCounts,item.code)||item.reference!==null)&&unit!==item.unit){document.getElementById('catalog-status').textContent='A unidade vinculada à referência ou contagem não pode ser alterada nesta demonstração.';return}Object.assign(item,{name,family,unit});cancelCatalogEdit();document.getElementById('catalog-status').textContent=`${code} atualizado somente nesta sessão.`}else{if(inventoryCatalog.some(x=>x.code.toLocaleUpperCase('pt-BR')===normalized)){document.getElementById('catalog-status').textContent='Código repetido: escolha outro código demo.';return}inventoryCatalog.push({code,name,family,unit,reference:null});document.getElementById('catalog-status').textContent=`${code} adicionado ao catálogo fictício desta sessão.`;e.target.reset()}renderInventory()});document.getElementById('catalog-cancel-edit').addEventListener('click',cancelCatalogEdit);document.getElementById('quick-count-form').addEventListener('submit',e=>{e.preventDefault();const code=document.getElementById('quick-code').value.trim(),name=document.getElementById('quick-name').value.trim(),quantity=Number(document.getElementById('quick-quantity').value),unit=document.getElementById('quick-unit').value.trim(),note=document.getElementById('quick-note').value.trim();if(!code||!name||!unit||!Number.isFinite(quantity)||quantity<0)return;quickCounts.unshift({code,name,quantity,unit,note});document.getElementById('quick-count-status').textContent=`Contagem fictícia de ${code} registrada nesta sessão; saldo SAP não alterado.`;e.target.reset();renderInventory()});document.addEventListener('click',e=>{const button=e.target instanceof Element?e.target.closest('button[data-inventory-action]'):null;if(!button)return;const code=button.dataset.code,action=button.dataset.inventoryAction;if(action==='count'){const input=Array.from(document.querySelectorAll('[data-count-input]')).find(el=>el.dataset.countInput===code);if(!input||input.value===''||!Number.isFinite(Number(input.value))||Number(input.value)<0){document.getElementById('family-count-status').textContent='Informe uma quantidade válida, maior ou igual a zero.';input?.focus();return}inventoryCounts[code]=Number(input.value);renderInventory();return}const item=inventoryCatalog.find(x=>x.code===code);if(!item)return;if(action==='edit'){setCatalogEdit(item);return}if(action==='remove'){if(!confirm(`Remover ${item.code} do catálogo fictício desta sessão? A contagem por família deste item nesta sessão também será removida; nenhum estoque será alterado.`))return;inventoryCatalog.splice(inventoryCatalog.indexOf(item),1);delete inventoryCounts[code];if(editingCatalogCode===code)cancelCatalogEdit();document.getElementById('catalog-status').textContent=`${code} removido somente do catálogo fictício desta sessão.`;renderInventory()}});renderInventory();function closeAlert(code){let x=data.find(v=>String(v.c)===String(code));if(!x)return;if(confirm('Encerrar este alerta?')){x.alertStatus='ENCERRADO';renderAlerts()}}function registerAction(code){let x=data.find(v=>String(v.c)===String(code));if(!x)return;let note=prompt('Descreva a providência tomada para '+x.m+':',x.actionNote||'');if(note!==null&&note.trim()){x.actionNote=note.trim();x.actionAt=new Date().toLocaleString('pt-BR');x.alertStatus='PROVIDÊNCIA REGISTRADA';renderAlerts()}}function renderAlerts(){let list=document.getElementById('alertList'),f=(document.getElementById('alertFilter')||{}).value||'';let a=data.filter(x=>!f||x.s===f);list.innerHTML=a.map(x=>{let sev=['CRÍTICO','ZERADO'].includes(x.s)?'p-red':x.s==='ADEQUADO'?'p-g':'p-y';let action=x.s==='CRÍTICO'||x.s==='ZERADO'?'Solicitar ressuprimento':x.s==='SEM GIRO'||x.s==='INUTILIZADO'?'Avaliar remanejamento':'Acompanhar';return `<div class="alert" style="padding:14px 0;border-bottom:1px solid #233652"><b>${escHtml(x.m)}</b><span class="pill ${sev}" style="margin-left:10px">${escHtml(x.s)}</span><small class="muted" style="display:block;margin-top:7px">${escHtml(x.p)} • cobertura ${x.cover?escHtml(Math.round(x.cover))+' dias':'sem giro'} • saldo ${escHtml(x.q)} • ação sugerida: ${escHtml(action)}</small>${x.actionNote?`<small class="green" style="display:block;margin-top:6px">${escHtml(x.alertStatus||'PROVIDÊNCIA REGISTRADA')} • ${escHtml(x.actionAt||'')}<br>Providência: ${escHtml(x.actionNote)}</small>`:''}<button class="btn" style="margin-top:9px;padding:6px 9px;font-size:12px" data-action="register" data-code="${escHtml(x.c)}">${x.actionNote?'Atualizar providência':'Registrar providência'}</button>${x.actionNote?`<button class="btn" style="margin:9px 0 0 6px;padding:6px 9px;font-size:12px" data-action="close" data-code="${escHtml(x.c)}">Encerrar</button>`:''}</div>`}).join('')||'<p class="muted">Nenhum alerta para o filtro selecionado.</p>'}renderAlerts();document.getElementById('alertFilter').onchange=renderAlerts;document.getElementById('refreshAlerts').onclick=renderAlerts;function filter(){let s=fstatus.value.toUpperCase(),q=search.value.toUpperCase();document.querySelectorAll('#allrows tr').forEach((tr,i)=>{let x=data[i];tr.style.display=(!s||x.s===s)&&(!q||(`${x.m} ${x.p} ${x.c}`).toUpperCase().includes(q))?'':'none'})}fstatus.onchange=filter;search.oninput=filter;
+function csvRows(text){let lines=text.replace(/\r/g,'').split('\n').filter(x=>x.trim());if(!lines.length)return [];let sep=(lines[0].match(/;/g)||[]).length>(lines[0].match(/,/g)||[]).length?';':',';function split(x){let a=[],cur='',q=false;for(let c of x){if(c==='\"')q=!q;else if(c===sep&&!q){a.push(cur.trim());cur=''}else cur+=c}a.push(cur.trim());return a.map(v=>v.replace(/^\"|\"$/g,''))}let h=split(lines[0]);return lines.slice(1).map(x=>{let v=split(x),o={};h.forEach((k,i)=>o[k]=v[i]||'');return o})}function key(o,parts){let ks=Object.keys(o),clean=v=>String(v).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim(),materialLookup=parts.some(p=>['material','codigo','código'].includes(clean(p)));for(let p of parts){let a=clean(p),hit=ks.find(k=>clean(k)===a);if(hit)return hit}for(let p of parts){let a=clean(p),hit=ks.find(k=>clean(k).startsWith(a+' '));if(hit)return hit}if(materialLookup)return'';return ks.find(k=>parts.some(p=>clean(k).includes(clean(p))))||''}function num(v){return Number(String(v||'0').replace(/\./g,'').replace(',','.'))||0}async function readFile(id){let f=document.getElementById(id).files[0];return f?csvRows(await f.text()):[]}function findVal(o,parts){let k=key(o,parts);return k?o[k]:''}function norm(v){return String(v||'').replace(/\.0$/,'').trim()}function classifyMovement(v){let n=norm(v);if(['201','261','281'].includes(n))return'out';if(['202','262','282'].includes(n))return'revout';if(['101','581','701'].includes(n))return'in';if(['102','352','582','702'].includes(n))return'revin';if(['301','311'].includes(n))return'transfer';if(['302','312'].includes(n))return'revtransfer';if(['351'].includes(n))return'transit';return'other'}function processData(m52,m51,m5t){if(!m52.length&&!m51.length&&!m5t.length){result.textContent='Nenhum arquivo carregado.';return}let map={};function get(id){id=norm(id);if(!id)return null;return map[id]||(map[id]={c:id,m:'Material '+id,p:'Não informado',q:0,r:0,out:0,in:0,transit:0,transitEligible:0,events:[],g:0,p1:0,p2:0,p3:0,dated:false,s:''})}m52.forEach(o=>{let id=findVal(o,['material','codigo']);let x=get(id);if(!x)return;x.m=findVal(o,['texto breve','descricao','descrição'])||x.m;x.p=findVal(o,['polo','centro','nome 1'])||x.p;x.q+=num(findVal(o,['utilizacao livre','utilização livre','estoque livre','saldo','quantidade']))});function parseDate(v){if(!v)return null;let z=String(v).trim(),m=z.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);if(m){let y=+m[3];if(y<100)y+=2000;return new Date(y,+m[2]-1,+m[1])}if(/^\d+(\.\d+)?$/.test(z)){let n=+z;if(n>30000&&n<60000)return new Date(Date.UTC(1899,11,30)+n*86400000)}let d=new Date(z);return isNaN(d)?null:d}let dates=m51.map(o=>parseDate(findVal(o,['data de lancamento','data de lançamento','data movimento','data documento','data']))).filter(Boolean),cut=dates.length?new Date(Math.max(...dates.map(d=>d.getTime()))):null;m51.forEach(o=>{let id=findVal(o,['material','codigo']);let x=get(id);if(!x)return;let t=findVal(o,['tipo de movimento','movimento','tmv']),q=num(findVal(o,['qtd','quantidade','um registro'])),cl=classifyMovement(t),dt=findVal(o,['data de lancamento','data de lançamento','data movimento','data documento','data']);x.events.push({tipo:cl,data:dt,quantidade:q,documento:findVal(o,['doc.material','documento','documento sap'])});if(cl==='out'||cl==='revout'){let v=cl==='out'?Math.abs(q):-Math.abs(q);x.out+=v;let d=parseDate(findVal(o,['data de lancamento','data de lançamento','data movimento','data documento','data']));if(d&&cut){let days=(cut-d)/86400000;x.dated=true;if(days<=60)x.p3+=v;else if(days<=120)x.p2+=v;else if(days<=180)x.p1+=v}}else if(cl==='in')x.in+=Math.abs(q);else if(cl==='revin')x.in-=Math.abs(q);});m5t.forEach(o=>{let id=findVal(o,['material','codigo']);let x=get(id);if(!x)return;let q=num(findVal(o,['quantidade','qtd']));let etaText=findVal(o,['dt. entrada trânsito','data entrada','entrada','previsao','previsão','data prevista']);x.transit+=q;x.events.push({tipo:'trânsito',data:etaText,quantidade:q,documento:findVal(o,['documento de compras','documento'])});/* Falha fechada: sem correspondência aprovada entre destino MB5T e escopo material/local do MB52, não somar trânsito à cobertura projetada. */});let c=Number(cycle.value)||15,ad=Number(adequate.value)||30,arr=Object.values(map);arr.forEach(x=>{if(x.dated){let a=x.p1/60,b=x.p2/60,c3=x.p3/60;x.g=(a+b+c3)/3}else x.g=x.out/180;let days=x.g?x.q/x.g:0,future=x.g?((x.q+x.transitEligible)/x.g):0;x.cover=days;x.future=future;x.s=x.q===0&&x.out===0?'INUTILIZADO':x.q>0&&x.out===0?'SEM GIRO':x.q===0&&x.out>0?'ZERADO':days<c&&x.transitEligible>0?'PROTEGIDO POR TRÂNSITO':days<c?'CRÍTICO':days<ad?'RESSUPRIR':'ADEQUADO';x.p=x.p||'Não informado'});data.splice(0,data.length,...arr);render();renderAlerts();result.textContent=`Processamento concluído: ${arr.length} materiais. MB52: ${m52.length} linhas; MB51: ${m51.length}; MB5T: ${m5t.length}. Status recalculados localmente.`}async function validateAndProcessImports(){const specs=[{id:'f52',name:'MB52',required:[['material/código',['material','codigo']],['saldo/quantidade',['utilizacao livre','utilização livre','estoque livre','saldo','quantidade']]]},{id:'f51',name:'MB51',required:[['material/código',['material','codigo']],['tipo de movimento',['tipo de movimento','movimento','tmv']],['quantidade',['qtd','quantidade','um registro']]],optional:[['data do movimento',['data de lancamento','data de lançamento','data movimento','data documento','data']]]},{id:'f5t',name:'MB5T',required:[['material/código',['material','codigo']],['quantidade',['quantidade','qtd']]],optional:[['data prevista de entrada',['dt. entrada trânsito','data entrada','entrada','previsao','previsão','data prevista']]]}];let loaded={},issues=[],warnings=[];for(const spec of specs){const file=document.getElementById(spec.id).files[0];if(!file)continue;let text;try{text=await file.text()}catch(e){issues.push(`${spec.name}: não foi possível ler o arquivo.`);continue}const rows=csvRows(text);if(!rows.length){issues.push(`${spec.name}: arquivo vazio ou sem linhas de dados.`);continue}const headers=Object.keys(rows[0]);for(const [label,aliases] of spec.required){if(!key(Object.fromEntries(headers.map(h=>[h,''])),aliases)){issues.push(`${spec.name}: coluna obrigatória ausente — ${label}.`)} }for(const [label,aliases] of (spec.optional||[])){if(!key(Object.fromEntries(headers.map(h=>[h,''])),aliases))warnings.push(`${spec.name}: coluna opcional ausente — ${label}; alguns cálculos poderão ficar indisponíveis.`)}const validRows=rows.filter(o=>norm(findVal(o,['material','codigo'])));const rejected=rows.length-validRows.length;if(rejected)warnings.push(`${spec.name}: ${rejected} linha(s) sem código de material serão ignoradas.`);if(!validRows.length)issues.push(`${spec.name}: nenhuma linha contém código de material válido.`);loaded[spec.id]=rows}if(issues.length){result.textContent='Importação bloqueada: '+issues.join(' ')+(warnings.length?' Avisos: '+warnings.join(' '):'');return}if(!Object.keys(loaded).length){result.textContent='Selecione ao menos um arquivo CSV para validar e processar.';return}processData(loaded.f52||[],loaded.f51||[],loaded.f5t||[]);if(warnings.length)result.textContent+=' Avisos de validação: '+warnings.join(' ')}process.onclick=validateAndProcessImports;sample.onclick=()=>processData([{Material:'101100031','Texto breve de material':'Religador 1F eletrônico','Polo':'Castanhal','Utilização livre':'1'},{Material:'133000028','Texto breve de material':'Poste concreto 11 m','Polo':'Marabá','Utilização livre':'26'},{Material:'102100024','Texto breve de material':'Trafo 15 kVA','Polo':'Belém','Utilização livre':'14'}],[{Material:'101100031','Tipo de movimento':'201','Quantidade':'12'},{Material:'133000028','Tipo de movimento':'201','Quantidade':'0'},{Material:'102100024','Tipo de movimento':'201','Quantidade':'20'}],[{Material:'102100024','Quantidade':'4','Polo':'Belém'}]);download.onclick=()=>{let blob=new Blob([document.documentElement.outerHTML],{type:'text/html'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='almoxarifado-mvp.html';a.click();URL.revokeObjectURL(a.href)};document.addEventListener('click',e=>{const target=e.target instanceof Element?e.target:null;if(!target)return;const trigger=target.closest('button[data-detail]');if(trigger){showDetail(trigger.dataset.detail,trigger);return}const row=target.closest('tr[data-detail]');if(row){showDetail(row.dataset.detail,row);return}const back=target.closest('#backToStock');if(back){backToStock();return}const button=target.closest('button[data-action]');if(!button)return;if(button.dataset.action==='register')registerAction(button.dataset.code);else if(button.dataset.action==='close')closeAlert(button.dataset.code)});
+</script></html>
